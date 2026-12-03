@@ -65,30 +65,35 @@ const compare = [
     </div>
   </section>
 
-  <!-- 04 · Алюминий или ПВХ -->
+  <!-- 04 · Алюминий или ПВХ — v2 техническая таблица -->
   <section class="section section--dark" id="compare" data-dark>
-    <div class="wrap">
-      <div class="s-head" style="text-align:center;justify-items:center" data-reveal>
-        <p class="eyebrow">Сравнение</p>
-        <h2 class="t-h2 text-steel">Алюминий или ПВХ?</h2>
-        <p class="t-lead muted" style="max-width:40ch">Два материала — две философии. Поможем выбрать на замере, а пока — коротко о главном.</p>
+    <div class="wrap wrap--wide">
+      <div class="s-head s-head--split" data-reveal>
+        <div><p class="eyebrow">02 — Сравнение</p><h2 class="t-h2" style="margin-top:16px">Алюминий или ПВХ?</h2></div>
+        <p class="t-lead muted">Два материала, две философии. Точный выбор сделаем на замере, а пока коротко о главном.</p>
       </div>
-      <div class="compare">
-        <div class="compare__col" data-reveal>
-          <svg class="compare__icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="16" y="8" width="26" height="84" rx="3" /><rect x="58" y="8" width="26" height="84" rx="3" /><rect x="42" y="30" width="16" height="40" rx="2" fill="#7cc4ff" fill-opacity=".35" stroke="#7cc4ff" /></svg>
-          <h3 class="t-h3">Алюминий</h3>
-          <p class="muted" style="margin:6px 0 26px">Для фасадов, витражей и панорам</p>
-          {compare.map((r) => <div class="compare__row"><p class="compare__label">{r.label}</p><p class="compare__value">{r.a}</p></div>)}
-          <a class="link-arrow" href="/aluminiy" style="margin-top:24px">Подробнее об алюминии <Icon name="arrow" /></a>
-        </div>
-        <div class="compare__col" data-reveal style="--d:.1s">
-          <svg class="compare__icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="18" y="8" width="64" height="84" rx="6" /><path d="M34 8v84M50 8v84M66 8v84M18 34h64M18 66h64" stroke-opacity=".45" /><rect x="42" y="38" width="16" height="24" rx="2" fill="#a4aab2" fill-opacity=".35" stroke="none" /></svg>
-          <h3 class="t-h3">ПВХ</h3>
-          <p class="muted" style="margin:6px 0 26px">Для квартир и частных домов</p>
-          {compare.map((r) => <div class="compare__row"><p class="compare__label">{r.label}</p><p class="compare__value">{r.p}</p></div>)}
-          <a class="link-arrow" href="/metalloplastik" style="margin-top:24px">Подробнее о ПВХ <Icon name="arrow" /></a>
-        </div>
-      </div>
+      <table class="ctable">
+        <caption class="sr-only">Сравнение алюминиевых и ПВХ-конструкций</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><svg class="ctable__ico" viewBox="0 0 60 40" aria-hidden="true"><rect x="2" y="6" width="22" height="28" /><rect x="36" y="6" width="22" height="28" /><rect class="tb" x="24" y="13" width="12" height="4" /><rect class="tb" x="24" y="23" width="12" height="4" /></svg><span>Алюминий</span><small>фасады, витражи, панорамы</small></th>
+            <th scope="col"><svg class="ctable__ico" viewBox="0 0 60 40" aria-hidden="true"><rect x="2" y="6" width="56" height="28" /><path d="M16 6v28M30 6v28M44 6v28" opacity=".5" /></svg><span>ПВХ</span><small>квартиры и частные дома</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          {compare.map((r, i) => (
+            <tr>
+              <th scope="row"><span class="ctable__n">{String(i + 1).padStart(2, '0')}</span>{r.label}</th>
+              <td data-th="Алюминий">{r.a}</td>
+              <td data-th="ПВХ">{r.p}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr><td></td><td><a class="link-arrow" href="/aluminiy">Подробнее об алюминии <Icon name="arrow" /></a></td><td><a class="link-arrow" href="/metalloplastik">Подробнее о ПВХ <Icon name="arrow" /></a></td></tr>
+        </tfoot>
+      </table>
     </div>
   </section>
 

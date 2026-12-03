@@ -173,3 +173,32 @@ main a:hover img, main a:focus-visible img { filter: grayscale(0) contrast(1); }
   .pindex__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: filter 1s var(--ease), transform 1.2s var(--ease); }
   .pindex__row:hover .pindex__img img { transform: none; }
 }
+
+/* =========================================================
+   СРАВНЕНИЕ v2 — техническая таблица
+   ========================================================= */
+.ctable { width: 100%; margin-top: clamp(32px, 5vw, 64px); border-collapse: collapse; color: #fff; }
+.ctable th, .ctable td { text-align: left; vertical-align: top; padding: 20px 24px 22px 0; border-bottom: 1px solid var(--rule-dark); font-weight: 400; }
+.ctable thead th { border-bottom: 1px solid rgb(255 255 255 / .9); padding-bottom: 18px; }
+.ctable thead th span { display: block; font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -0.04em; font-weight: 500; line-height: 1; margin-top: 14px; }
+.ctable thead th small { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgb(255 255 255 / .66); }
+.ctable__ico { width: 60px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.ctable__ico .tb { fill: var(--color-glacier-light); stroke: var(--color-glacier-light); }
+.ctable tbody th { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: rgb(255 255 255 / .72); width: 24%; }
+.ctable__n { display: inline-block; min-width: 3ch; margin-right: 10px; color: var(--color-glacier-light); }
+.ctable tbody td { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; }
+.ctable tbody tr { transition: background-color .4s var(--ease); }
+.ctable tbody tr:hover { background: rgb(255 255 255 / .04); }
+.ctable tfoot td { border-bottom: 0; padding-top: 28px; }
+.ctable .link-arrow { color: #fff; }
+@media (max-width: 52.1rem) {
+  .ctable thead td, .ctable tfoot td:first-child { display: none; }
+  .ctable thead tr { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ctable tbody, .ctable tbody tr, .ctable tbody th, .ctable tbody td { display: block; width: auto; }
+  .ctable tbody tr { padding: 16px 0; border-bottom: 1px solid var(--rule-dark); }
+  .ctable tbody th, .ctable tbody td { border: 0; padding: 4px 0; }
+  .ctable tbody td::before { content: attr(data-th) " — "; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-glacier-light); }
+  .ctable tfoot tr { display: grid; gap: 12px; }
+  .ctable tfoot td { padding: 12px 0 0; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
