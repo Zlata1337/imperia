@@ -143,18 +143,18 @@ const compare = [
   <section class="section section--frost">
     <div class="wrap">
       <div class="s-head s-head--split">
-        <div data-reveal><p class="eyebrow">Как мы работаем</p><h2 class="t-h2" style="margin-top:16px;max-width:15ch">От замера до сервиса — одна команда.</h2></div>
+        <div data-reveal><p class="eyebrow">04 — Как мы работаем</p><h2 class="t-h2" style="margin-top:16px;max-width:15ch">От замера до сервиса — одна команда.</h2></div>
         <p class="t-lead muted" data-reveal style="--d:.1s">Вы общаетесь с одной компанией на всех этапах. Без посредников и субподрядчиков, которые «не в курсе».</p>
       </div>
-      <div class="rail" tabindex="0" role="region" aria-label="Этапы работы — прокрутите горизонтально">
+      <ol class="plist" role="list">
         {process.map((p, i) => (
-          <article class="pstep" data-reveal style={`--d:${i * 0.07}s`}>
-            <span class="pstep__n text-ice">{p.n}</span>
-            <h3 class="t-h3">{p.title}</h3>
-            <p class="muted" style="font-size:16px">{p.text}</p>
-          </article>
+          <li class="plist__item" data-reveal style={`--d:${i * 0.05}s`}>
+            <span class="plist__n">{p.n}<span aria-hidden="true"> / {String(process.length).padStart(2, '0')}</span></span>
+            <h3 class="plist__title">{p.title}</h3>
+            <p class="plist__text">{p.text}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 

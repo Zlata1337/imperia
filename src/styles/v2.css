@@ -202,3 +202,17 @@ main a:hover img, main a:focus-visible img { filter: grayscale(0) contrast(1); }
   .ctable tfoot td { padding: 12px 0 0; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* =========================================================
+   ПРОЦЕСС v2 — редакционный нумерованный список
+   ========================================================= */
+.plist { list-style: none; margin: clamp(32px, 5vw, 64px) 0 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+.plist__item { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 22px 0 24px; border-bottom: 1px solid var(--rule); }
+.plist__n { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--color-glacier); }
+.plist__n span { color: var(--color-alu-600); }
+.plist__title { margin: 0; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 500; }
+.plist__text { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: #3a3e43; max-width: 52ch; }
+@media (min-width: 52.125rem) {
+  .plist__item { grid-template-columns: 120px minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: baseline; padding: 28px 0 30px; }
+  .plist__text { margin: 0; }
+}
