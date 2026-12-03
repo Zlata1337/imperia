@@ -13,8 +13,14 @@ const redirects = {
   '/tpost/brdv69plu1-obnovili-dizain-saita': '/blog',
 };
 
+// Превью на GitHub Pages собирается с BASE_PATH=/imperia (см. .github/workflows/pages.yml).
+// Продакшен (свой домен) — без переменных: site = imperia-kuban.ru, base = '/'.
+const base = process.env.BASE_PATH || '/';
+const site = process.env.SITE_URL || 'https://imperia-kuban.ru';
+
 export default defineConfig({
-  site: 'https://imperia-kuban.ru',
+  site,
+  base,
   integrations: [sitemap()],
   redirects,
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
