@@ -216,3 +216,18 @@ main a:hover img, main a:focus-visible img { filter: grayscale(0) contrast(1); }
   .plist__item { grid-template-columns: 120px minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: baseline; padding: 28px 0 30px; }
   .plist__text { margin: 0; }
 }
+
+/* =========================================================
+   ПАРТНЁРЫ v2 — бренды по категориям
+   ========================================================= */
+.brands { margin: clamp(32px, 5vw, 56px) 0 0; border-top: 1px solid var(--rule-strong); display: grid; grid-template-columns: 1fr; }
+.brands__row { display: grid; gap: 8px; padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+.brands dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--color-alu-600); }
+.brands__n { color: var(--color-glacier); margin-right: 12px; }
+.brands dd { margin: 0; }
+.brands ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.brands li { font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -0.03em; font-weight: 500; line-height: 1.15; }
+@media (min-width: 52.125rem) {
+  .brands { grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 4vw, 64px); }
+  .brands__row { grid-template-columns: 220px 1fr; align-items: baseline; gap: 24px; padding: 24px 0 26px; }
+}
