@@ -41,3 +41,10 @@ npm run preview
 1. Подключить репозиторий к Vercel или Netlify (Framework: Astro, build: `npm run build`, output: `dist`).
 2. Задать `PUBLIC_LEAD_ENDPOINT` (куда отправлять заявки: например, serverless-функция → Telegram-бот / CRM / почта).
 3. Перенести домен imperia-kuban.ru (DNS A/CNAME) на хостинг. Старые URL уже совпадают.
+
+## QA-протокол (как проверялось)
+1. `npm run build` — без ошибок и предупреждений.
+2. Playwright: каждая страница на 360/390/768/1440 — `scrollWidth ≤ innerWidth`, ровно один `<h1>`, нет ошибок в консоли и упавших запросов.
+3. Сцена героя: при скролле меняется `transform` створок, контент гаснет, шапка переключает тему.
+4. axe-core (`wcag2a, wcag2aa, wcag21aa`) — 0 нарушений.
+5. Lighthouse (mobile) — цели: Performance ≥ 95, остальные = 100, CLS = 0.
