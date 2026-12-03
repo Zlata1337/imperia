@@ -1,0 +1,174 @@
+---
+/**
+ * Конструктор окна — помогает клиенту сформулировать задачу и передаёт её в заявку.
+ * Без цен: стоимость считает инженер после замера (не выдумываем цифры).
+ * Схема рисуется по ГОСТ-обозначениям: вершина треугольника — сторона петель.
+ */
+interface Props { kind: 'pvc' | 'alu'; profiles: string[] }
+const { kind, profiles } = Astro.props;
+const lim = kind === 'alu' ? { w: [500, 6000, 2400], h: [500, 3200, 2200] } : { w: [400, 3000, 1400], h: [400, 2400, 1400] };
+const types = kind === 'alu' ? ['fixed', 'turn', 'tilt', 'slide'] : ['fixed', 'turn', 'tilt'];
+const glazing = kind === 'alu' ? ['Однокамерный', 'Двухкамерный', 'Одинарное стекло (холодная серия)'] : ['Однокамерный', 'Двухкамерный', 'Энергосберегающий'];
+---
+<section class="section cfg-wrap" id="configurator">
+  <div class="wrap">
+    <div class="s-head" data-reveal>
+      <p class="eyebrow">Конструктор</p>
+      <h2 class="t-h2">Соберите своё окно.</h2>
+      <p class="t-lead muted">Размер, створки, открывание — за минуту. Нажмите на створку, чтобы сменить тип. Параметры уйдут в заявку, а точную цену инженер назовёт после бесплатного замера.</p>
+    </div>
+    <div class="cfg glass" data-cfg data-kind={kind} data-types={types.join(',')} data-reveal>
+      <div class="cfg__stage">
+        <div class="cfg__canvas">
+          <svg class="cfg__svg" data-svg aria-hidden="true"></svg>
+          <span class="cfg__dim cfg__dim--w tnum" data-dim-w></span>
+          <span class="cfg__dim cfg__dim--h tnum" data-dim-h></span>
+        </div>
+        <div class="cfg__sashes" data-sashes aria-label="Тип открывания створок"></div>
+      </div>
+      <div class="cfg__panel">
+        <label class="cfg__range"><span>Ширина <b class="tnum" data-out-w></b></span>
+          <input type="range" min={lim.w[0]} max={lim.w[1]} value={lim.w[2]} step="10" data-w aria-label="Ширина, мм" /></label>
+        <label class="cfg__range"><span>Высота <b class="tnum" data-out-h></b></span>
+          <input type="range" min={lim.h[0]} max={lim.h[1]} value={lim.h[2]} step="10" data-h aria-label="Высота, мм" /></label>
+        <fieldset class="cfg__group"><legend>Створки</legend>
+          <div class="seg">{[1, 2, 3, 4].map((n) => <label><input type="radio" name={`cfg-n-${kind}`} value={n} checked={n === 2} data-n /><span>{n}</span></label>)}</div>
+        </fieldset>
+        <fieldset class="cfg__group"><legend>Стеклопакет</legend>
+          <div class="seg seg--wrap">{glazing.map((g, i) => <label><input type="radio" name={`cfg-g-${kind}`} value={g} checked={i === 1} data-g /><span>{g}</span></label>)}</div>
+        </fieldset>
+        <fieldset class="cfg__group"><legend>Профиль</legend>
+          <div class="seg seg--wrap">{[...profiles, 'Посоветуйте'].map((p, i) => <label><input type="radio" name={`cfg-p-${kind}`} value={p} checked={i === profiles.length} data-p /><span>{p}</span></label>)}</div>
+        </fieldset>
+        <label class="cfg__check"><input type="checkbox" data-net /> <span>Москитная сетка</span></label>
+        <p class="cfg__sum" data-sum aria-live="polite"></p>
+        <button type="button" class="btn btn--accent" data-send>Добавить в заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cfg { display: grid; gap: clamp(20px, 3vw, 40px); padding: clamp(18px, 3vw, 40px); border-radius: 36px; }
+  @media (min-width: 60rem) { .cfg { grid-template-columns: 1.15fr 1fr; align-items: center; } }
+  .cfg__stage { display: grid; gap: 16px; }
+  .cfg__canvas { position: relative; height: clamp(280px, 42vw, 460px); border-radius: 26px; overflow: hidden;
+    background: radial-gradient(120% 90% at 30% 0%, #fff, #eef1f5 60%, #e4e8ee); }
+  .cfg__svg { position: absolute; inset: 18px 40px 38px 18px; width: calc(100% - 58px); height: calc(100% - 56px); }
+  .cfg__dim { position: absolute; font-size: 12px; font-weight: 600; color: var(--color-alu-600); letter-spacing: .01em; }
+  .cfg__dim--w { bottom: 8px; left: 50%; translate: -50% 0; }
+  .cfg__dim--h { right: 6px; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; rotate: 180deg; }
+  .cfg__sashes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .cfg__sashes button { font: inherit; font-size: 13px; font-weight: 560; padding: 8px 14px; border-radius: 999px; border: 0; cursor: pointer;
+    background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 1px rgb(7 8 10 / .08); transition: background .3s, box-shadow .3s, transform .3s var(--ease); }
+  .cfg__sashes button:hover { box-shadow: inset 0 0 0 1px var(--color-glacier); }
+  .cfg__sashes button:active { transform: scale(.97); }
+  .cfg__sashes small { color: var(--color-alu-600); font-weight: 500; margin-right: 6px; }
+  .cfg__panel { display: grid; gap: 18px; }
+  .cfg__range { display: grid; gap: 10px; font-size: 15px; font-weight: 560; }
+  .cfg__range span { display: flex; justify-content: space-between; }
+  .cfg__range b { font-weight: 620; }
+  .cfg__range input { width: 100%; accent-color: var(--color-glacier-ink); height: 28px; cursor: pointer; }
+  .cfg__group { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .cfg__group legend { font-size: 13px; font-weight: 600; color: var(--color-alu-600); padding: 0; margin-bottom: 10px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg span { display: block; min-width: 44px; text-align: center; padding: 9px 14px; border-radius: 999px; font-size: 14px; font-weight: 560; background: rgb(255 255 255 / .7);
+    box-shadow: inset 0 0 0 1px rgb(7 8 10 / .08); transition: background .3s, color .3s, box-shadow .3s; }
+  .seg input:checked + span { background: var(--color-ink); color: #fff; box-shadow: none; }
+  .seg input:focus-visible + span { outline: 2px solid var(--color-glacier); outline-offset: 2px; }
+  .cfg__check { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 560; cursor: pointer; }
+  .cfg__check input { width: 18px; height: 18px; accent-color: var(--color-glacier-ink); }
+  .cfg__sum { font-size: 14px; line-height: 1.5; color: var(--color-alu-600); min-height: 3em; }
+  .cfg [data-send] { justify-self: start; }
+  :global(.cfg-frame) { fill: url(#cfg-alu); stroke: rgb(7 8 10 / .35); }
+  :global(.cfg-glass) { fill: url(#cfg-glass); }
+  :global(.cfg-sash) { cursor: pointer; }
+  :global(.cfg-sash:hover .cfg-glass) { fill: url(#cfg-glass-hi); }
+  :global(.cfg-sym) { fill: none; stroke: var(--color-glacier-ink); stroke-dasharray: none; }
+  :global(.cfg-sym--tilt) { stroke-dasharray: 6 5; }
+  @media (prefers-reduced-motion: no-preference) { :global(.cfg-sym) { animation: cfg-draw .7s var(--ease) both; stroke-dasharray: 1200; } :global(.cfg-sym--tilt) { animation: none; stroke-dasharray: 6 5; } }
+  @keyframes cfg-draw { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+</style>
+
+<script>
+  type T = 'fixed' | 'turn' | 'tilt' | 'slide';
+  const NAMES: Record<T, string> = { fixed: 'глухая', turn: 'поворотная', tilt: 'поворотно-откидная', slide: 'раздвижная' };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag: string, a: Record<string, string | number>, parent?: Element) => {
+    const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, String(a[k])); parent?.appendChild(n); return n;
+  };
+  const mm = (v: number) => new Intl.NumberFormat('ru-RU').format(v) + ' мм';
+
+  document.querySelectorAll<HTMLElement>('[data-cfg]').forEach((root) => {
+    const types = root.dataset.types!.split(',') as T[];
+    const q = <E extends Element>(s: string) => root.querySelector<E>(s)!;
+    const svg = q<SVGSVGElement>('[data-svg]');
+    const wI = q<HTMLInputElement>('[data-w]'), hI = q<HTMLInputElement>('[data-h]');
+    let sashes: T[] = [];
+    const n = () => Number(root.querySelector<HTMLInputElement>('[data-n]:checked')!.value);
+    const pick = (s: string) => root.querySelector<HTMLInputElement>(`${s}:checked`)!.value;
+    const defaults = (k: number): T[] => Array.from({ length: k }, (_, i) => (k === 1 ? 'tilt' : k === 2 ? (i === 0 ? 'tilt' : 'fixed') : i === 1 ? 'tilt' : 'fixed') as T);
+
+    const draw = () => {
+      const W = +wI.value, H = +hI.value, k = sashes.length, F = Math.max(48, Math.min(W, H) * 0.05), G = F * 0.75;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.replaceChildren();
+      const defs = el('defs', {}, svg);
+      const lg = (id: string, stops: [string, string][], x2 = '1', y2 = '1') => { const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs); stops.forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, g)); };
+      lg('cfg-alu', [['0', '#f3f5f8'], ['.5', '#d6dbe2'], ['1', '#eef1f4']]);
+      lg('cfg-glass', [['0', '#dcebff'], ['.55', '#bfd7f6'], ['1', '#e9f3ff']]);
+      lg('cfg-glass-hi', [['0', '#e6f1ff'], ['.55', '#cfe2fb'], ['1', '#f2f8ff']]);
+      const sw = { 'vector-effect': 'non-scaling-stroke', 'stroke-width': 1 };
+      el('rect', { x: 0, y: 0, width: W, height: H, rx: F * 0.18, class: 'cfg-frame', ...sw }, svg);
+      const iw = (W - F * 2 - G * (k - 1)) / k;
+      sashes.forEach((t, i) => {
+        const x = F + i * (iw + G), y = F, h = H - F * 2;
+        const g = el('g', { class: 'cfg-sash', 'data-i': i }, svg);
+        const inset = t === 'fixed' ? 0 : G * 0.55;
+        if (t !== 'fixed') el('rect', { x, y, width: iw, height: h, rx: 6, class: 'cfg-frame', ...sw }, g);
+        const gx = x + inset, gy = y + inset, gw = iw - inset * 2, gh = h - inset * 2;
+        el('rect', { x: gx, y: gy, width: gw, height: gh, rx: 3, class: 'cfg-glass', stroke: 'rgb(7 8 10 / .25)', ...sw }, g);
+        el('path', { d: `M${gx + gw * 0.12} ${gy + gh * 0.08} l${gw * 0.22} 0 l${-gw * 0.3} ${gh * 0.34}z`, fill: 'rgb(255 255 255 / .55)' }, g);
+        const left = i < k / 2; // петли у внешнего края
+        const sym = { class: 'cfg-sym', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' };
+        if (t === 'turn' || t === 'tilt') {
+          const hx = left ? gx : gx + gw, ox = left ? gx + gw : gx;
+          el('path', { d: `M${ox} ${gy} L${hx} ${gy + gh / 2} L${ox} ${gy + gh}`, ...sym }, g);
+          const hh = Math.min(gh * 0.16, 140);
+          el('rect', { x: ox + (left ? -G * 0.42 : G * 0.12), y: gy + gh / 2 - hh / 2, width: G * 0.3, height: hh, rx: G * 0.15, fill: '#8a9099' }, g);
+        }
+        if (t === 'tilt') el('path', { d: `M${gx} ${gy} L${gx + gw / 2} ${gy + gh} L${gx + gw} ${gy}`, ...sym, class: 'cfg-sym cfg-sym--tilt' }, g);
+        if (t === 'slide') { const cy = gy + gh / 2, a = gw * 0.28, d = left ? 1 : -1, cx = gx + gw / 2;
+          el('path', { d: `M${cx - a * d} ${cy} L${cx + a * d} ${cy} M${cx + a * d - 30 * d} ${cy - 22} L${cx + a * d} ${cy} L${cx + a * d - 30 * d} ${cy + 22}`, ...sym }, g); }
+        g.addEventListener('click', () => cycle(i));
+      });
+      q('[data-dim-w]').textContent = mm(W); q('[data-dim-h]').textContent = mm(H);
+      q('[data-out-w]').textContent = mm(W); q('[data-out-h]').textContent = mm(H);
+      const box = q<HTMLElement>('[data-sashes]');
+      box.replaceChildren(...sashes.map((t, i) => { const b = document.createElement('button'); b.type = 'button';
+        b.innerHTML = `<small>${i + 1}</small>${NAMES[t]}`; b.setAttribute('aria-label', `Створка ${i + 1}: ${NAMES[t]}. Нажмите, чтобы изменить`);
+        b.addEventListener('click', () => { cycle(i); (box.children[i] as HTMLElement)?.focus(); }); return b; }));
+      q('[data-sum]').textContent = summary();
+    };
+    const cycle = (i: number) => { sashes[i] = types[(types.indexOf(sashes[i]) + 1) % types.length]; draw(); };
+    const summary = () => {
+      const k = sashes.length;
+      const what = root.dataset.kind === 'alu' ? 'Конструкция' : 'Окно';
+      const prof = pick('[data-p]') === 'Посоветуйте' ? 'подобрать с инженером' : pick('[data-p]');
+      return `${what} ${wI.value}×${hI.value} мм, ${k} ${k === 1 ? 'створка' : k < 5 ? 'створки' : 'створок'}: ${sashes.map((t) => NAMES[t]).join(' · ')}. ` +
+        `Стеклопакет: ${pick('[data-g]').toLowerCase()}. Профиль: ${prof}.${q<HTMLInputElement>('[data-net]').checked ? ' Москитная сетка.' : ''}`;
+    };
+    const setN = () => { const k = n(); sashes = sashes.length === k ? sashes : defaults(k); draw(); };
+    root.addEventListener('input', (e) => { const t = e.target as HTMLElement; if (t.matches('[data-n]')) setN(); else draw(); });
+    q('[data-send]').addEventListener('click', () => {
+      const msg = document.querySelector<HTMLTextAreaElement>('#lf-msg');
+      if (msg) { msg.value = (msg.value ? msg.value.trim() + '\n' : '') + summary(); msg.dispatchEvent(new Event('input', { bubbles: true })); }
+      const lead = document.querySelector<HTMLElement>('#lead');
+      lead?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(() => document.querySelector<HTMLInputElement>('#lf-name')?.focus({ preventScroll: true }), 700);
+    });
+    setN();
+  });
+</script>

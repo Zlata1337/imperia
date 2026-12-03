@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import LeadForm from '../components/LeadForm.astro';
+import Configurator from '../components/Configurator.astro';
 import { services, type Service } from '../data/services';
 import { site } from '../data/site';
 
@@ -110,6 +111,10 @@ const faqLd = {
       </div>
     </div>
   </section>
+
+  {(s.slug === 'metalloplastik' || s.slug === 'aluminiy') && (
+    <Configurator kind={s.slug === 'aluminiy' ? 'alu' : 'pvc'} profiles={(s.brands ?? []).map((b) => b.name)} />
+  )}
 
   <LeadForm preselect={s.slug} title="Рассчитаем стоимость под ваш проект" />
 
