@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { projects } from '../data/site';
+const filters = [
+  { id: 'all', label: 'Все' },
+  { id: 'aluminiy', label: 'Алюминий' },
+  { id: 'metalloplastik', label: 'ПВХ' },
+  { id: 'vorota-i-rolleti', label: 'Ворота' },
+];
+---
+<Base title="Проекты" description="Реализованные проекты Империи Окон: панорамное остекление, фасады, витрины, окна ПВХ, ворота. Более 8 900 объектов с 1993 года.">
+  <section class="svc-hero" style="padding-bottom:0">
+    <div class="wrap">
+      <h1 data-reveal><span class="h1-kicker">Проекты</span><span class="t-display" style="display:block;max-width:14ch">8&nbsp;900 объектов. Каждый — точно в срок.</span></h1>
+      <p class="t-lead muted" style="max-width:48ch;margin-top:28px" data-reveal>От окна в квартире до фасада бизнес-центра. Несколько работ, которые хорошо показывают наш подход.</p>
+    </div>
+  </section>
+  <section class="section pf" style="padding-top:48px">
+    <div class="wrap wrap--wide">
+      <div class="chips pf__filters" role="radiogroup" aria-label="Фильтр проектов" style="margin-bottom:28px">
+        {filters.map((f, i) => <label class="chip chip--light"><input type="radio" name="pf" id={`pf-${f.id}`} checked={i === 0} /><span>{f.label}</span></label>)}
+      </div>
+      <div class="projects">
+        {projects.map((p, i) => (
+          <article class="project" data-tag={p.tag} data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+            <Picture src={p.image} alt={p.text} widths={[480, 800, 1200]} sizes="(min-width:834px) 50vw, 100vw" formats={['avif', 'webp']} />
+            <div class="project__meta">
+              <span class="project__tag glass glass--dark">{p.type}</span>
+              <h2 class="t-h3">{p.title}</h2>
+              <p style="opacity:.75;margin-top:4px;font-size:15px">{p.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <LeadForm title="Станьте следующим проектом" />
+</Base>
+<style is:global>
+  .chip--light span { background: var(--color-frost); box-shadow: inset 0 0 0 1px var(--color-alu-200); }
+  .chip--light input:checked + span { background: var(--color-ink); color: #fff; }
+  .pf:has(#pf-aluminiy:checked) .project:not([data-tag='aluminiy']),
+  .pf:has(#pf-metalloplastik:checked) .project:not([data-tag='metalloplastik']),
+  .pf:has(#pf-vorota-i-rolleti:checked) .project:not([data-tag='vorota-i-rolleti']) { display: none; }
+</style>

@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site } from '../data/site';
+---
+<Base title="Контакты" description={`Контакты Империи Окон: ${site.city}, ${site.street}. Телефон ${site.phone}, ${site.email}. ${site.hours}.`}>
+  <section class="svc-hero">
+    <div class="wrap">
+      <h1 data-reveal><span class="h1-kicker">Контакты</span><span class="t-display" style="display:block;max-width:12ch">Звоните. Пишите. Приезжайте.</span></h1>
+      <div class="contacts" style="margin-top:clamp(40px,6vw,72px)">
+        <a class="ccard ccard--dark on-dark" href={site.phoneHref} data-reveal>
+          <Icon name="phone" size={22} />
+          <p class="ccard__label">Телефон</p>
+          <p class="t-h3 tnum">{site.phone}</p>
+          <p class="muted">Ещё один номер: {site.phone2}</p>
+        </a>
+        <a class="ccard" href={`mailto:${site.email}`} data-reveal style="--d:.06s">
+          <Icon name="mail" size={22} />
+          <p class="ccard__label">Почта</p>
+          <p class="t-h3" style="word-break:break-all">{site.email}</p>
+          <p class="muted">Пришлите размеры или проект — рассчитаем</p>
+        </a>
+        <a class="ccard ccard--map" href={site.mapUrl} target="_blank" rel="noopener" data-reveal style="--d:.12s">
+          <span class="ccard__grid" aria-hidden="true"></span>
+          <span class="ccard__pin" aria-hidden="true"></span>
+          <Icon name="pin" size={22} />
+          <p class="ccard__label">Офис и производство</p>
+          <p class="t-h3">{site.city},<br />{site.street}</p>
+          <span class="link-arrow">Построить маршрут <Icon name="arrow" /></span>
+        </a>
+        <div class="ccard" data-reveal style="--d:.18s">
+          <Icon name="clock" size={22} />
+          <p class="ccard__label">Режим работы</p>
+          <p class="t-h3">{site.hours}</p>
+          <p class="muted">{site.hoursNote}</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px">
+        {site.socials.map((s) => <a class="btn btn--ghost btn--sm" href={s.href} target="_blank" rel="noopener">{s.name}</a>)}
+      </div>
+    </div>
+  </section>
+  <LeadForm title="Оставьте заявку — мы перезвоним" />
+</Base>
+<style is:global>
+  .contacts { display: grid; gap: 14px; }
+  @media (min-width: 52.125rem) { .contacts { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 66.75rem) { .contacts { grid-template-columns: 1fr 1fr 1.3fr; } .ccard--map { grid-row: span 2; grid-column: 3; } }
+  .ccard { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 30px; border-radius: 28px; background: var(--color-frost); min-height: 230px; transition: transform .6s var(--ease); }
+  a.ccard:hover { transform: translateY(-3px); }
+  .ccard svg { margin-bottom: auto; padding-bottom: 28px; box-sizing: content-box; }
+  .ccard__label { font-size: 13px; font-weight: 600; color: var(--color-alu-600); }
+  .ccard--dark { background: var(--color-ink); color: #fff; }
+  .ccard--map { background: linear-gradient(160deg, #eaf3ff, #f5f6f8); min-height: 320px; }
+  .ccard__grid { position: absolute; inset: 0; background-image: linear-gradient(rgb(47 124 246 / .08) 1px, transparent 1px), linear-gradient(90deg, rgb(47 124 246 / .08) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask: radial-gradient(70% 60% at 70% 30%, #000, transparent); mask: radial-gradient(70% 60% at 70% 30%, #000, transparent); }
+  .ccard__pin { position: absolute; right: 22%; top: 26%; width: 18px; height: 18px; border-radius: 99px; background: var(--color-glacier); box-shadow: 0 0 0 8px rgb(47 124 246 / .18), 0 0 0 20px rgb(47 124 246 / .08); }
+  .ccard > * { position: relative; }
+</style>

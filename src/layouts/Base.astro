@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ogSrc from '../assets/img/hero.jpg';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string; headerTheme?: 'light' | 'dark'; image?: ImageMetadata }
+const { title, description = site.description, headerTheme = 'light', image } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — окна, двери и фасады из алюминия и ПВХ в Краснодаре`;
+const og = await getImage({ src: image ?? ogSrc, width: 1200, format: 'jpg' });
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: site.name,
+  legalName: site.legal,
+  url: Astro.site?.toString(),
+  telephone: '+79282395401',
+  email: site.email,
+  foundingDate: '1993-08',
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, postalCode: site.zip, addressCountry: 'RU' },
+  geo: { '@type': 'GeoCoordinates', latitude: 45.059669, longitude: 38.964884 },
+  openingHours: 'Mo-Fr 09:00-17:30',
+  areaServed: 'Краснодарский край',
+  sameAs: site.socials.map((s) => s.href),
+};
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content={headerTheme === 'dark' ? '#07080a' : '#ffffff'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Перейти к содержанию</a>
+    <Header theme={headerTheme} />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

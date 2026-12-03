@@ -1,0 +1,14 @@
+---
+import { partners } from '../data/site';
+---
+<section class="section section--tight" aria-label="Партнёры">
+  <div class="wrap" style="margin-bottom:36px">
+    <p class="eyebrow">Партнёры</p>
+    <h2 class="t-h3" style="margin-top:14px;max-width:30ch">Работаем с производителями, которые задают мировой стандарт качества.</h2>
+  </div>
+  <div class="marquee">
+    <div class="marquee__track">
+      {[...partners, ...partners].map((p, i) => <span class="marquee__item" aria-hidden={i >= partners.length ? 'true' : undefined}>{p}</span>)}
+    </div>
+  </div>
+</section>

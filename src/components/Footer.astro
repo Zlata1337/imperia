@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import { site, yearsLabel } from '../data/site';
+import { services } from '../data/services';
+const y = new Date().getFullYear();
+---
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <Logo size={32} />
+        <p class="t-lead muted" style="margin-top:20px;max-width:26ch">Свет в идеальной форме. {yearsLabel} делаем окна, двери и фасады для Кубани.</p>
+        <div style="display:flex;gap:8px;margin-top:28px;flex-wrap:wrap">
+          {site.socials.map((s) => <a class="btn btn--ghost btn--sm" href={s.href} target="_blank" rel="noopener">{s.name}</a>)}
+        </div>
+      </div>
+      <div>
+        <p class="footer__title">Продукция</p>
+        <ul class="footer__list">{services.map((s) => <li><a href={`/${s.slug}`}>{s.title}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="footer__title">Компания</p>
+        <ul class="footer__list">
+          <li><a href="/o-kompanii">О компании</a></li>
+          <li><a href="/portfolio">Проекты</a></li>
+          <li><a href="/blog">Журнал</a></li>
+          <li><a href="/kontakti">Контакты</a></li>
+          <li><a href="/privacy-policy">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">Контакты</p>
+        <ul class="footer__list">
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><a href={site.phone2Href}>{site.phone2}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.mapUrl} target="_blank" rel="noopener">{site.city}, {site.street}</a></li>
+          <li class="muted">{site.hours}<br />{site.hoursNote}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__mark" aria-hidden="true">Империя Окон</div>
+    <div class="footer__bottom">
+      <span>© 1993–{y} {site.legal}. Краснодар.</span>
+      <a href="/privacy-policy">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>

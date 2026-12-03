@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import LeadForm from '../../components/LeadForm.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={post.data.title} description={post.data.description} image={post.data.cover}>
+  <article>
+    <header class="svc-hero" style="padding-bottom:40px">
+      <div class="wrap wrap--narrow">
+        <a class="link-arrow" href="/blog" style="margin-bottom:28px">← Журнал</a>
+        <p class="t-small muted" style="margin-top:20px">{post.data.category} · {date}</p>
+        <h1 class="t-h2" style="margin-top:14px" data-reveal>{post.data.title}</h1>
+        <p class="t-lead muted" style="margin-top:20px" data-reveal>{post.data.description}</p>
+      </div>
+    </header>
+    <div class="wrap wrap--wide"><div class="svc-hero__media"><Picture src={post.data.cover} alt="" widths={[640, 960, 1200]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" /></div></div>
+    <div class="wrap wrap--narrow section" style="padding-top:64px">
+      <div class="prose"><Content /></div>
+      <a class="btn btn--ghost" href="/blog" style="margin-top:56px">Все статьи <Icon name="arrow" /></a>
+    </div>
+  </article>
+  <LeadForm title="Остались вопросы? Спросите специалиста" />
+</Base>

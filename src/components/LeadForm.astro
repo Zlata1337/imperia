@@ -1,0 +1,58 @@
+---
+import { site } from '../data/site';
+import { services } from '../data/services';
+interface Props { title?: string; text?: string; preselect?: string }
+const {
+  title = 'Подберём решение за 30 секунд',
+  text = 'Отметьте, что нужно, и оставьте телефон. Специалист перезвонит в рабочее время, ответит на вопросы и рассчитает стоимость.',
+  preselect,
+} = Astro.props;
+const objects = ['Квартира', 'Частный дом', 'Коммерческий объект', 'Балкон или терраса'];
+---
+<section class="section section--dark lead" id="lead" data-dark>
+  <div class="lead__glow" aria-hidden="true"></div>
+  <div class="wrap lead__grid">
+    <div data-reveal>
+      <p class="eyebrow">Заявка</p>
+      <h2 class="t-h2 text-steel" style="margin-top:16px">{title}</h2>
+      <p class="t-lead muted" style="margin-top:20px;max-width:34ch">{text}</p>
+      <div style="margin-top:36px;display:grid;gap:6px">
+        <a class="t-h3" href={site.phoneHref}>{site.phone}</a>
+        <a class="muted" href={`mailto:${site.email}`}>{site.email}</a>
+        <span class="muted t-small">{site.hours} · {site.hoursNote}</span>
+      </div>
+    </div>
+    <form class="form glass glass--dark" data-lead data-spec novalidate data-reveal style="--d:.1s">
+      <div class="form__body" style="display:grid;gap:22px">
+        <fieldset>
+          <legend class="form__label">Что вас интересует</legend>
+          <div class="chips">
+            {services.map((s) => (
+              <label class="chip"><input type="checkbox" name="service" value={s.title} checked={preselect === s.slug} /><span>{s.nav}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="form__label">Объект</legend>
+          <div class="chips">
+            {objects.map((o) => <label class="chip"><input type="radio" name="object" value={o} /><span>{o}</span></label>)}
+          </div>
+        </fieldset>
+        <div class="fields">
+          <div class="field"><input id="lf-name" name="name" type="text" autocomplete="name" placeholder=" " required /><label for="lf-name">Как к вам обращаться</label></div>
+          <div class="field"><input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" data-phone /><label for="lf-phone">Телефон</label></div>
+          <div class="field full"><textarea id="lf-msg" name="comment" placeholder=" " rows="3"></textarea><label for="lf-msg">Комментарий — размеры, сроки, пожелания</label></div>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" required /><span>Соглашаюсь с <a href="/privacy-policy">политикой конфиденциальности</a> и обработкой персональных данных</span></label>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+          <button class="btn btn--accent" type="submit" data-submit>Отправить заявку</button>
+          <p class="form__status" role="status" aria-live="polite" data-status></p>
+        </div>
+      </div>
+      <div class="form__done">
+        <p class="t-h3">Спасибо! Заявка у нас.</p>
+        <p class="muted" style="margin-top:8px">Перезвоним в рабочее время: {site.hours}.</p>
+      </div>
+    </form>
+  </div>
+</section>

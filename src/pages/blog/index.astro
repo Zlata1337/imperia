@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Журнал" description="Журнал Империи Окон: как выбрать стеклопакет, цвет окон, фурнитуру, история алюминиевых и ПВХ окон.">
+  <section class="svc-hero" style="padding-bottom:0">
+    <div class="wrap">
+      <h1 data-reveal><span class="h1-kicker">Журнал</span><span class="t-display" style="display:block;max-width:14ch">Об окнах — просто и по делу.</span></h1>
+    </div>
+  </section>
+  <section class="section" style="padding-top:64px">
+    <div class="wrap"><div class="posts">{posts.map((p, i) => <PostCard post={p} i={i} />)}</div></div>
+  </section>
+</Base>
