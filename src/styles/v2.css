@@ -157,7 +157,7 @@ main a:hover img, main a:focus-visible img { filter: grayscale(0) contrast(1); }
 .pindex li { border-bottom: 1px solid var(--rule); }
 .pindex__row { display: grid; grid-template-columns: 44px 1fr 28px; gap: 8px 16px; align-items: baseline; padding: 22px 0; position: relative; transition: background-color .5s var(--ease), padding .6s var(--ease); }
 .pindex__n { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--color-alu-600); }
-.pindex__title { font-size: clamp(26px, 3.6vw, 52px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; transition: color .4s var(--ease); }
+.pindex__title { min-width: 0; overflow-wrap: break-word; hyphens: auto; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; transition: color .4s var(--ease); }
 .pindex__meta { grid-column: 2 / 3; display: grid; gap: 4px; }
 .pindex__kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .pindex__text { font-size: 15px; line-height: 1.45; color: #3a3e43; max-width: 46ch; }
