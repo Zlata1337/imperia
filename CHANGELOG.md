@@ -39,3 +39,4 @@
   7/7 юнит-тестов (`npm test`), тесты запускаются в CI перед сборкой. Скрытое поле-ловушка добавлено в форму.
 - `vercel.json`: cleanUrls, без слеша, 301 со старых `/tpost/...`, immutable-кэш ассетов.
 - `docs/05-handover.md` — пошаговая инструкция владельцу: Vercel, домен, Telegram-бот, чек-лист до запуска.
+- **JSON-LD:** BreadcrumbList на страницах услуг и статей, BlogPosting для статей журнала (к уже существующим HomeAndConstructionBusiness и FAQPage).

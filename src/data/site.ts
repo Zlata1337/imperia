@@ -90,3 +90,9 @@ export const projects = [
 
 /** Путь страницы без base, .html и слеша на конце: '/aluminiy'. Для canonical и активного пункта меню. */
 export const routePath = (p: string) => { const b = import.meta.env.BASE_URL.replace(/\/$/, ''); let c = p.replace(/(\/index)?\.html$/, '').replace(/\/$/, ''); if (b && c.startsWith(b)) c = c.slice(b.length); return c || '/'; };
+
+/** Абсолютный URL с учётом base (для JSON-LD). */
+export const absUrl = (p: string, siteUrl: URL | undefined) => {
+  const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return new URL(b && p.startsWith(b + '/') ? p : b + p, siteUrl).href;
+};
