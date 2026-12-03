@@ -141,11 +141,12 @@ if (anatomy) {
 /* ---------- Lead form ---------- */
 document.querySelectorAll<HTMLInputElement>('[data-phone]').forEach((inp) => {
   const format = () => {
-    let d = inp.value.replace(/\D/g, '');
-    if (d.startsWith('8')) d = '7' + d.slice(1);
-    if (!d.startsWith('7')) d = '7' + d;
-    d = d.slice(0, 11);
-    const p = d.slice(1);
+    // National 10 digits. Handles habits: "8 928…", "+7 928…", pasted "8 (861) …".
+    const raw = inp.value.replace(/\D/g, '');
+    let p = inp.value.trim().startsWith('+7') ? raw.slice(1) : raw;
+    if (p.length === 11 && (p[0] === '8' || p[0] === '7')) p = p.slice(1); // trunk/country prefix typed in full
+    if (p.startsWith('89') || p.startsWith('79')) p = p.slice(1); // "8 9xx" / "7 9xx" → mobile 9xx (no 89x/79x area codes)
+    p = p.slice(0, 10);
     let out = '+7';
     if (p.length) out += ' (' + p.slice(0, 3);
     if (p.length >= 3) out += ')';
