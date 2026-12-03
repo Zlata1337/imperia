@@ -42,24 +42,26 @@ const compare = [
     </div>
   </section>
 
-  <!-- 03 · Продукция -->
-  <section class="section" id="products" style="padding-top:0">
+  <!-- 03 · Продукция — v2 индекс-список -->
+  <section class="section" id="products">
     <div class="wrap wrap--wide">
       <div class="s-head s-head--split">
-        <div data-reveal><p class="eyebrow">Продукция</p><h2 class="t-h2" style="margin-top:16px;max-width:17ch">Всё, что делает дом светлым, тихим и тёплым.</h2></div>
-        <p class="t-lead muted" data-reveal style="--d:.1s">Шесть направлений — одна ответственность. Производим, устанавливаем и обслуживаем сами.</p>
+        <div data-reveal><p class="eyebrow">01 — Продукция</p><h2 class="t-h2" style="margin-top:16px;max-width:16ch">Шесть направлений. Одна ответственность.</h2></div>
+        <p class="t-lead muted" data-reveal style="--d:.1s">Производим, устанавливаем и обслуживаем сами — от одного окна до фасада.</p>
       </div>
-      <div class="bento">
+      <ol class="pindex" role="list">
         {services.map((s, i) => (
-          <a class="pcard" href={`/${s.slug}`} data-reveal style={`--d:${(i % 3) * 0.08}s`}>
-            <Picture src={s.image} alt="" widths={[480, 800, 1200]} sizes={i === 0 ? '(min-width:1068px) 66vw, 100vw' : '(min-width:1068px) 33vw, (min-width:640px) 50vw, 100vw'} formats={['avif', 'webp']} pictureAttributes={{ class: 'pcard__media' }} />
-            <span class="pcard__go glass glass--dark"><Icon name="arrow-up-right" size={18} /></span>
-            <p class="pcard__kicker">{s.kicker}</p>
-            <h3 class="t-h3 pcard__title">{s.title}</h3>
-            <p class="pcard__text">{s.short}</p>
-          </a>
+          <li>
+            <a class="pindex__row" href={`/${s.slug}`}>
+              <span class="pindex__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="pindex__title">{s.title}</span>
+              <span class="pindex__meta"><span class="pindex__kicker">{s.kicker}</span><span class="pindex__text">{s.short}</span></span>
+              <Picture src={s.image} alt="" widths={[320, 560]} sizes="240px" formats={['avif', 'webp']} pictureAttributes={{ class: 'pindex__img' }} loading="lazy" />
+              <span class="pindex__go" aria-hidden="true">→</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 

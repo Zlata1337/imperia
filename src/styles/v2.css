@@ -149,3 +149,27 @@ main a:hover img, main a:focus-visible img { filter: grayscale(0) contrast(1); }
 @keyframes slit { from { clip-path: inset(0 38% 0 38%); } to { clip-path: inset(0 0 0 0); } }
 
 @media (max-width: 66.74rem) { .draw { max-height: 50vh; } }
+
+/* =========================================================
+   ПРОДУКЦИЯ v2 — индекс-список вместо bento
+   ========================================================= */
+.pindex { list-style: none; margin: clamp(32px, 5vw, 64px) 0 0; padding: 0; border-top: 1px solid var(--rule-strong); counter-reset: none; }
+.pindex li { border-bottom: 1px solid var(--rule); }
+.pindex__row { display: grid; grid-template-columns: 44px 1fr 28px; gap: 8px 16px; align-items: baseline; padding: 22px 0; position: relative; transition: background-color .5s var(--ease), padding .6s var(--ease); }
+.pindex__n { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--color-alu-600); }
+.pindex__title { font-size: clamp(26px, 3.6vw, 52px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; transition: color .4s var(--ease); }
+.pindex__meta { grid-column: 2 / 3; display: grid; gap: 4px; }
+.pindex__kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.pindex__text { font-size: 15px; line-height: 1.45; color: #3a3e43; max-width: 46ch; }
+.pindex__img { display: none; }
+.pindex__go { grid-column: 3; grid-row: 1; justify-self: end; font-size: 22px; transition: transform .5s var(--ease), color .4s; }
+.pindex__row:hover .pindex__title, .pindex__row:focus-visible .pindex__title { color: var(--color-glacier); }
+.pindex__row:hover .pindex__go { transform: translateX(6px); color: var(--color-glacier); }
+@media (min-width: 66.75rem) {
+  .pindex__row { grid-template-columns: 64px minmax(0, 5fr) minmax(0, 4fr) 240px 40px; align-items: center; gap: 32px; padding: 26px 0; }
+  .pindex__meta { grid-column: 3; }
+  .pindex__go { grid-column: 5; }
+  .pindex__img { display: block; width: 240px; aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-frost); }
+  .pindex__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: filter 1s var(--ease), transform 1.2s var(--ease); }
+  .pindex__row:hover .pindex__img img { transform: none; }
+}
