@@ -1,9 +1,11 @@
 ---
 import { routePath } from '../data/site';
-import '@fontsource-variable/inter';
-import interCyr from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
-import interLat from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '@fontsource-variable/onest';
+import '@fontsource-variable/jetbrains-mono';
+import interCyr from '@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2?url';
+import interLat from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2?url';
 import '../styles/global.css';
+import '../styles/v2.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -43,7 +45,7 @@ const ld = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content={headerTheme === 'dark' ? '#07080a' : '#ffffff'} />
+    <meta name="theme-color" content={headerTheme === 'dark' ? '#07080a' : '#f4f5f4'} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content={site.name} />

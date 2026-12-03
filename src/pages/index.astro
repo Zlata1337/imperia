@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Partners from '../components/Partners.astro';
 import PostCard from '../components/PostCard.astro';
+import HeroV2 from '../components/HeroV2.astro';
 import { img, years, plural, stats, process, projects } from '../data/site';
 import { services } from '../data/services';
 
@@ -28,34 +29,9 @@ const compare = [
   { label: 'Системы', a: 'Schüco · Alutech · Realit · СИАЛ', p: 'REHAU · Deceuninck · Brusbox' },
 ];
 ---
-<Base headerTheme="dark">
-  <!-- 01 · HERO «Открытое окно» -->
-  <section class="hero" data-scene="hero" data-dark>
-    <div class="hero__stage">
-      <div class="hero__bg">
-        <Picture src={img.hero} alt="Современный дом с панорамным алюминиевым остеклением в синий час" widths={[640, 960, 1376]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
-      </div>
-      <div class="hero__shade"></div>
-      <div class="hero__frame" aria-hidden="true">
-        <div class="sash sash--l"><span class="sash__handle"></span></div>
-        <div class="sash sash--r"><span class="sash__handle"></span></div>
-      </div>
-      <div class="hero__content on-dark">
-        <p class="eyebrow">Империя Окон · с 1993 года</p>
-        <h1 class="t-hero text-steel" style="margin-top:20px">Свет в&nbsp;идеальной форме.</h1>
-        <p class="t-lead hero__sub">Проектируем, производим и устанавливаем окна, двери, фасады и&nbsp;витражи из&nbsp;алюминия и&nbsp;ПВХ. Краснодар и&nbsp;весь край.</p>
-        <div class="hero__ctas">
-          <a class="btn btn--primary" href="#lead">Рассчитать стоимость</a>
-          <a class="btn btn--ghost" href="#products">Смотреть продукцию</a>
-        </div>
-      </div>
-      <div class="hero__hint no-js-hidden" aria-hidden="true"><span>Прокрутите — окно откроется</span><i></i></div>
-      <div class="hero__after on-dark" aria-hidden="true">
-        <p class="t-h3">Панорамные окна в пол. Тонкий алюминиевый профиль.</p>
-        <span class="link-arrow">Алюминиевые системы <Icon name="arrow" /></span>
-      </div>
-    </div>
-  </section>
+<Base headerTheme="light">
+  <!-- 01 · HERO v2 «Разрез» -->
+  <HeroV2 />
 
   <!-- 02 · Манифест -->
   <section class="section">
@@ -163,7 +139,7 @@ const compare = [
         <div data-reveal><p class="eyebrow">Как мы работаем</p><h2 class="t-h2" style="margin-top:16px;max-width:15ch">От замера до сервиса — одна команда.</h2></div>
         <p class="t-lead muted" data-reveal style="--d:.1s">Вы общаетесь с одной компанией на всех этапах. Без посредников и субподрядчиков, которые «не в курсе».</p>
       </div>
-      <div class="rail">
+      <div class="rail" tabindex="0" role="region" aria-label="Этапы работы — прокрутите горизонтально">
         {process.map((p, i) => (
           <article class="pstep" data-reveal style={`--d:${i * 0.07}s`}>
             <span class="pstep__n text-ice">{p.n}</span>

@@ -18,6 +18,8 @@
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Что сделано и что дальше |
 | [CHANGELOG.md](CHANGELOG.md) | Журнал всех сессий |
 
+> **Дизайн v2 «Конструкция»** — концепция, план и чек-лист: [docs/06-redesign-v2.md](docs/06-redesign-v2.md)
+
 ## Стек
 **Astro 7** (SSG, 0 KB JS по умолчанию) · **Vite 8** · **TypeScript** · **Tailwind CSS 4** · **GSAP 3.15 + ScrollTrigger** (подгружается лениво только на страницах со сценами) ·
 **Lenis** (инерционный скролл) · нативные **View Transitions** · `astro:assets` + sharp (AVIF/WebP) · **Inter Variable** (self-hosted) · `@astrojs/sitemap` · Node 26 LTS.
