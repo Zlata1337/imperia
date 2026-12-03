@@ -87,3 +87,6 @@ export const projects = [
   { title: 'Квартира', type: 'ПВХ', tag: 'metalloplastik', text: 'Поворотно-откидные окна с фурнитурой MACO.', image: metalloplastik },
   { title: 'Гараж', type: 'Ворота', tag: 'vorota-i-rolleti', text: 'Секционные ворота с автоматическим приводом.', image: vorota },
 ];
+
+/** Путь страницы без base, .html и слеша на конце: '/aluminiy'. Для canonical и активного пункта меню. */
+export const routePath = (p: string) => { const b = import.meta.env.BASE_URL.replace(/\/$/, ''); let c = p.replace(/(\/index)?\.html$/, '').replace(/\/$/, ''); if (b && c.startsWith(b)) c = c.slice(b.length); return c || '/'; };

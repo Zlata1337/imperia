@@ -130,8 +130,8 @@ html.lenis, html.lenis body { height: auto; }
 .nav__logo { margin-right: auto; display: flex; align-items: center; }
 .nav__links { display: none; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .nav__link { display: block; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 520; opacity: .78; transition: opacity .25s, background-color .25s; }
-.nav__link:hover, .nav__link[aria-current="page"] { opacity: 1; background: rgb(7 8 10 / .05); }
-.is-dark .nav__link:hover, .is-dark .nav__link[aria-current="page"] { background: rgb(255 255 255 / .08); }
+.nav__link:hover, .nav__link[aria-current] { opacity: 1; background: rgb(7 8 10 / .05); }
+.is-dark .nav__link:hover, .is-dark .nav__link[aria-current] { background: rgb(255 255 255 / .08); }
 .nav__phone { display: none; font-size: 14px; font-weight: 560; padding: 0 12px; font-variant-numeric: tabular-nums; }
 .nav__cta { display: none; }
 .nav__burger { width: 42px; height: 42px; border-radius: 999px; border: 0; background: rgb(7 8 10 / .06); display: grid; place-content: center; gap: 6px; color: inherit; }

@@ -24,6 +24,8 @@ export default defineConfig({
   integrations: [sitemap()],
   redirects,
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  build: { inlineStylesheets: 'auto' },
+  // Чистые адреса без слеша, как на старом сайте: /aluminiy (а не /aluminiy/) — сохраняем SEO.
+  trailingSlash: 'never',
+  build: { inlineStylesheets: 'auto', format: 'file' },
   vite: { plugins: [tailwindcss()] },
 });
