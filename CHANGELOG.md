@@ -35,3 +35,7 @@
   Проверено: 1440/390/360 px без переполнения, axe 0 нарушений, Lighthouse /aluminiy 100/100/100/100, /metalloplastik 97/100/100/100.
 - **SEO-адреса без слеша, как на старом сайте:** `trailingSlash: 'never'` + `build.format: 'file'` → `/aluminiy` (а не `/aluminiy/`); canonical, og:url и sitemap — без слеша и без `.html`.
   Общий хелпер `routePath()` в `site.ts`. В меню раздел «Журнал» подсвечивается и на страницах статей (`aria-current="location"`). Убраны 301 на превью.
+- **Заявки в Telegram:** `api/lead.ts` (Vercel Function, Web `fetch` export): валидация, honeypot, экранирование, лимит размера, секреты только в env.
+  7/7 юнит-тестов (`npm test`), тесты запускаются в CI перед сборкой. Скрытое поле-ловушка добавлено в форму.
+- `vercel.json`: cleanUrls, без слеша, 301 со старых `/tpost/...`, immutable-кэш ассетов.
+- `docs/05-handover.md` — пошаговая инструкция владельцу: Vercel, домен, Telegram-бот, чек-лист до запуска.

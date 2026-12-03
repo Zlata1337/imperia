@@ -409,3 +409,6 @@ html.menu-open .mobile-menu__group li { opacity: 1; transform: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* honeypot against spam bots — invisible to people and screen readers */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

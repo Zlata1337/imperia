@@ -14,6 +14,7 @@
 | [docs/02-design-system.md](docs/02-design-system.md) | Токены, сетка, компоненты, правила движения |
 | [docs/03-sitemap-and-content.md](docs/03-sitemap-and-content.md) | Карта сайта, URL, сценарий главной |
 | [docs/04-pipeline.md](docs/04-pipeline.md) | Стек, команды, git-процесс, бюджеты скорости, чек-лист, деплой |
+| [docs/05-handover.md](docs/05-handover.md) | **Как запустить:** Vercel, домен, заявки в Telegram, чек-лист до запуска |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Что сделано и что дальше |
 | [CHANGELOG.md](CHANGELOG.md) | Журнал всех сессий |
 
@@ -51,5 +52,6 @@ docs/                  правила, бренд, дизайн-система, 
 - Фото → положить в `src/assets/img/` и импортировать в `site.ts`.
 
 ## Заявки
+На Vercel: `PUBLIC_LEAD_ENDPOINT=/api/lead` → функция `api/lead.ts` пересылает заявку в Telegram (см. [handover](docs/05-handover.md)).
 Форма отправляет JSON `{name, phone, services[], object, comment, page}` POST-запросом на `PUBLIC_LEAD_ENDPOINT` (см. `.env.example`).
 Если переменная не задана — открывается письмо на orders@imperia-kuban.ru (mailto fallback).

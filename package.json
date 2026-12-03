@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "build:pages": "astro build && node scripts/rebase.mjs"
+    "build:pages": "astro build && node scripts/rebase.mjs",
+    "test": "node --test tests/"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/tpost/szdrodlhk1-garmoniya-tsveta-kak-vibrat-idealnuyu-ts",
+      "destination": "/blog/garmoniya-tsveta",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/tre7yxsx11-istoriya-sozdaniya-alyuminievogo-profily",
+      "destination": "/blog/istoriya-alyuminievogo-profilya",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/lcthp2l8u1-istoriya-sozdaniya-pvh-okon",
+      "destination": "/blog/istoriya-pvh-okon",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/h6xys2eyf1-zachem-nuzhna-protivovzlomnaya-furnitura",
+      "destination": "/blog/protivovzlomnaya-furnitura",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/a80mu62k91-kak-pravilno-vibrat-steklopaket-dlya-pol",
+      "destination": "/blog/kak-vybrat-steklopaket",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/brdv69plu1-obnovili-dizain-saita",
+      "destination": "/blog",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
