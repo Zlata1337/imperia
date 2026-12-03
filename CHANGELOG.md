@@ -40,3 +40,6 @@
 - `vercel.json`: cleanUrls, без слеша, 301 со старых `/tpost/...`, immutable-кэш ассетов.
 - `docs/05-handover.md` — пошаговая инструкция владельцу: Vercel, домен, Telegram-бот, чек-лист до запуска.
 - **JSON-LD:** BreadcrumbList на страницах услуг и статей, BlogPosting для статей журнала (к уже существующим HomeAndConstructionBusiness и FAQPage).
+- **Финальный регресс на живом превью (GitHub Pages):** 15 страниц × 360/768/1440 = 45 проверок — 0 проблем (переполнение, один H1, ошибки JS, битые ресурсы).
+  axe WCAG 2.1 AA: 0 нарушений после завершения анимаций появления. Lighthouse mobile на реальном CDN: Performance 91–100 (разброс сети), Accessibility/Best Practices 100,
+  SEO 66 только из-за намеренного `noindex` на превью (локально без noindex — 100).
