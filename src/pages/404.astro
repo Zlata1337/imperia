@@ -1,17 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { services } from '../data/services';
 ---
-<Base title="Страница не найдена" headerTheme="dark">
-  <section class="section section--dark" data-dark style="min-height:100svh;display:grid;align-items:center">
-    <div class="wrap">
-      <p class="eyebrow">Ошибка 404</p>
-      <h1 class="t-display text-steel" style="margin-top:18px;max-width:14ch">Это окно никуда не ведёт.</h1>
-      <p class="t-lead muted" style="margin-top:24px;max-width:40ch">Страница переехала или никогда не существовала. Зато вот что у нас точно есть:</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:36px">
-        <a class="btn btn--primary" href="/">На главную</a>
-        {services.map((s) => <a class="btn btn--ghost" href={`/${s.slug}`}>{s.nav}</a>)}
-      </div>
-    </div>
-  </section>
+<Base title="Страница не найдена">
+  <section class="nf"><div class="wrap">
+    <p class="label">Ошибка 404</p>
+    <h1 class="display mt-m" style="max-width:14ch">Здесь пока только стена без окна.</h1>
+    <p class="lead muted mt-m">Страница переехала или её не существует. Начните с главной — или сразу оставьте заявку.</p>
+    <div class="hero__cta"><a class="btn" href="/">На главную <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--line" href="/kontakti">Контакты</a></div>
+  </div></section>
 </Base>

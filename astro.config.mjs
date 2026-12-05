@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import tailwindcss from '@tailwindcss/vite';
 
 // Старые адреса статей Tilda → новые адреса журнала (сохраняем SEO)
 const redirects = {
@@ -23,9 +22,8 @@ export default defineConfig({
   base,
   integrations: [sitemap()],
   redirects,
-  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  // Предзагрузка — нативный Speculation Rules API (см. Base.astro), без JS-префетча Astro.
   // Чистые адреса без слеша, как на старом сайте: /aluminiy (а не /aluminiy/) — сохраняем SEO.
   trailingSlash: 'never',
   build: { inlineStylesheets: 'auto', format: 'file' },
-  vite: { plugins: [tailwindcss()] },
 });

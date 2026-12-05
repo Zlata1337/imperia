@@ -1,51 +1,42 @@
 ---
-import { routePath } from '../data/site';
-import '@fontsource-variable/onest';
-import '@fontsource-variable/jetbrains-mono';
-import interCyr from '@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2?url';
-import interLat from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2?url';
-import '../styles/global.css';
-import '../styles/v2.css';
+import '@fontsource-variable/geologica/wght.css';
+import geoCyr from '@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2?url';
+import geoLat from '@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2?url';
+import '../styles/main.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ogSrc from '../assets/img/hero.jpg';
-import { site } from '../data/site';
+import { site, routePath } from '../data/site';
 
-interface Props { title?: string; description?: string; headerTheme?: 'light' | 'dark'; image?: ImageMetadata }
-const { title, description = site.description, headerTheme = 'light', image } = Astro.props;
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — окна, двери и фасады из алюминия и ПВХ в Краснодаре`;
+interface Props { title?: string; description?: string; image?: ImageMetadata }
+const { title, description = site.description, image } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — окна, двери, фасады и витражи из алюминия и ПВХ в Краснодаре`;
 const og = await getImage({ src: image ?? ogSrc, width: 1200, format: 'jpg' });
-const canonical = new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + (routePath(Astro.url.pathname) === '/' ? '/' : routePath(Astro.url.pathname)), Astro.site);
+const path = routePath(Astro.url.pathname);
+const canonical = new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + (path === '/' ? '/' : path), Astro.site);
 const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'HomeAndConstructionBusiness',
-  name: site.name,
-  legalName: site.legal,
-  url: Astro.site?.toString(),
-  telephone: '+79282395401',
-  email: site.email,
-  foundingDate: '1993-08',
+  '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness',
+  name: site.name, legalName: site.legal, url: Astro.site?.toString(), telephone: '+79282395401', email: site.email, foundingDate: '1993-08',
   address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, postalCode: site.zip, addressCountry: 'RU' },
   geo: { '@type': 'GeoCoordinates', latitude: 45.059669, longitude: 38.964884 },
-  openingHours: 'Mo-Fr 09:00-17:30',
-  areaServed: 'Краснодарский край',
-  sameAs: site.socials.map((s) => s.href),
+  openingHours: 'Mo-Fr 09:00-17:30', areaServed: 'Краснодарский край', sameAs: site.socials.map((s) => s.href),
 };
+const speculation = { prerender: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*#*' } }] }, eagerness: 'moderate' }] };
 ---
 <!doctype html>
 <html lang="ru">
   <head>
-    <link rel="preload" href={interCyr} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interLat} as="font" type="font/woff2" crossorigin />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="preload" href={geoCyr} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geoLat} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content={headerTheme === 'dark' ? '#07080a' : '#f4f5f4'} />
+    <meta name="theme-color" content="#eceae5" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content={site.name} />
@@ -56,14 +47,14 @@ const ld = {
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script type="speculationrules" is:inline set:html={JSON.stringify(speculation)} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Перейти к содержанию</a>
-    <Header theme={headerTheme} />
+    <Header />
     <main id="main"><slot /></main>
     <Footer />
-    <script>
-      import '../scripts/app';
-    </script>
+    <script>import '../scripts/core';</script>
   </body>
 </html>

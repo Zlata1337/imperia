@@ -1,12 +1,13 @@
 ---
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-interface Props { post: CollectionEntry<'blog'>; i?: number }
-const { post, i = 0 } = Astro.props;
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
 const date = post.data.date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<a class="post-card" href={`/blog/${post.id}`} data-reveal style={`--d:${(i % 3) * 0.08}s`}>
-  <div class="post-card__img"><Picture src={post.data.cover} alt="" widths={[480, 800]} sizes="(min-width:834px) 33vw, 100vw" formats={['avif', 'webp']} /></div>
-  <p class="post-card__meta">{post.data.category} · {date}</p>
-  <h3 class="t-h3">{post.data.title}</h3>
+<a class="post rv" href={`/blog/${post.id}`}>
+  <div class="ph-img"><Picture src={post.data.cover} alt="" widths={[480, 800]} sizes="(min-width:800px) 33vw, 100vw" formats={['avif', 'webp']} /></div>
+  <p class="post__meta"><span>{post.data.category}</span><span>{date}</span></p>
+  <h3>{post.data.title}</h3>
+  <p class="muted small">{post.data.description}</p>
 </a>

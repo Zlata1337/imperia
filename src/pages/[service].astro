@@ -1,141 +1,80 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import LeadForm from '../components/LeadForm.astro';
-import Configurator from '../components/Configurator.astro';
+import Studio from '../components/Studio.astro';
 import { services, type Service } from '../data/services';
-import { site, absUrl } from '../data/site';
 
-export function getStaticPaths() {
-  return services.map((s) => ({ params: { service: s.slug }, props: { s } }));
-}
+export function getStaticPaths() { return services.map((s) => ({ params: { service: s.slug }, props: { s } })); }
 const { s } = Astro.props as { s: Service };
-const others = services.filter((o) => o.slug !== s.slug);
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+const idx = services.findIndex((x) => x.slug === s.slug);
+const studio = s.slug === 'aluminiy' ? 'alu' : s.slug === 'metalloplastik' ? 'pvc' : null;
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Base title={s.seo.title} description={s.seo.description} image={s.image}>
-  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Главная', item: absUrl('/', Astro.site) },
-      { '@type': 'ListItem', position: 2, name: s.title, item: absUrl(`/${s.slug}`, Astro.site) },
-    ],
-  })} />
-  <section class="svc-hero">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <header class="ph">
     <div class="wrap">
-      <nav class="t-small muted" aria-label="Навигационная цепочка"><a href="/">Главная</a> &nbsp;/&nbsp; <a href="/#products">Продукция</a> &nbsp;/&nbsp; <span aria-current="page">{s.title}</span></nav>
-      <h1 style="margin-top:32px" data-reveal><span class="h1-kicker">{s.title}</span><span class="t-display" style="display:block;max-width:14ch">{s.h1}</span></h1>
-      <div style="display:flex;flex-wrap:wrap;gap:28px 64px;align-items:end;justify-content:space-between;margin-top:32px" data-reveal style="--d:.08s">
-        <p class="t-lead muted" style="max-width:46ch">{s.lead}</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn--primary" href="#lead">Рассчитать стоимость</a>
-          <a class="btn btn--ghost" href={site.phoneHref}><Icon name="phone" /> Позвонить</a>
-        </div>
-      </div>
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/#napravleniya">Продукция</a><span aria-hidden="true">/</span><span aria-current="page">{s.nav}</span></nav>
+      <p class="label mt-m">{String(idx + 1).padStart(2, '0')} · {s.title}</p>
+      <h1 class="display">{s.h1}<span class="sr-only"> — {s.title.toLowerCase()} в Краснодаре</span></h1>
+      <p class="lead muted">{s.lead}</p>
+      <div class="hero__cta"><a class="btn" href="#lead">Рассчитать стоимость <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
-    <div class="wrap wrap--wide" style="margin-top:clamp(40px,6vw,72px)">
-      <div class="svc-hero__media" data-parallax>
-        <Picture src={s.image} alt={s.alt} widths={[640, 960, 1200]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
-      </div>
+    <div class="wrap"><div class="ph__media ph-img"><Picture src={s.image} alt={s.alt} widths={[768, 1280, 1920]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" /></div></div>
+  </header>
+
+  <section class="sec sec--tight" aria-label="Характеристики">
+    <div class="wrap"><div class="specs">{s.specs.map((x) => <div class="spec rv"><b>{x.value}</b><span>{x.label}</span></div>)}</div></div>
+  </section>
+
+  {studio && <Studio material={studio} lock title={studio === 'alu' ? 'Соберите алюминиевое окно.' : 'Соберите окно ПВХ.'} />}
+
+  <section class="sec" aria-labelledby="feat-title">
+    <div class="wrap">
+      <div class="sec-head"><div class="rv"><p class="label">Преимущества</p><h2 class="h2 mt-s" id="feat-title">Почему это работает.</h2></div></div>
+      <div class="feats">{s.features.map((f, i) => <div class="feat rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><h3 class="h3">{f.title}</h3><p class="muted">{f.text}</p></div>)}</div>
     </div>
   </section>
 
-  <section class="section--tight" style="padding-top:clamp(24px,4vw,48px)">
-    <div class="wrap">
-      <div class="specs" style={`--n:${s.specs.length}`}>
-        {s.specs.map((sp, i) => (
-          <div data-reveal style={`--d:${i * 0.08}s`}>
-            <div class="spec__value text-ink-grad tnum">{sp.value}</div>
-            <p class="spec__label">{sp.label}</p>
-          </div>
-        ))}
-      </div>
+  <section class="sec sec--paper" aria-labelledby="body-title">
+    <div class="wrap split">
+      <div class="split__aside rv"><p class="label">Подробно</p><h2 class="h2 mt-s" id="body-title">{s.body.title}</h2></div>
+      <div class="prose rv">{s.body.paragraphs.map((p) => <p>{p}</p>)}</div>
     </div>
   </section>
 
-  <section class="section section--frost">
-    <div class="wrap">
-      <div class="s-head" data-reveal><p class="eyebrow">Преимущества</p><h2 class="t-h2" style="max-width:18ch">Почему это работает.</h2></div>
-      <div class="features">
-        {s.features.map((f, i) => (
-          <div class="feature" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
-            <span class="feature__dot" aria-hidden="true"></span>
-            <h3 class="t-h3" style="font-size:22px">{f.title}</h3>
-            <p class="muted">{f.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="split">
-        <div class="split__aside" data-reveal><p class="eyebrow">Подробнее</p><h2 class="t-h2" style="margin-top:16px">{s.body.title}</h2></div>
-        <div style="display:grid;gap:22px">
-          {s.body.paragraphs.map((p) => <p class="t-lead" style="color:var(--color-graphite-700)" data-reveal>{p}</p>)}
-          {s.list && (
-            <div style="margin-top:20px" data-reveal>
-              <h3 class="t-h3" style="margin-bottom:16px">{s.list.title}</h3>
-              <div class="features" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-                {s.list.items.map((it) => <div class="feature" style="background:var(--color-frost);min-height:0"><p style="font-weight:620;font-size:19px">{it.name}</p><p class="muted">{it.text}</p></div>)}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {s.brands && (
-    <section class="section" style="padding-top:0">
+  {s.list && (
+    <section class="sec" aria-labelledby="list-title">
       <div class="wrap">
-        <div class="s-head" data-reveal><p class="eyebrow">Системы и бренды</p><h2 class="t-h2" style="max-width:20ch">Работаем с теми, кому доверяет мир.</h2></div>
-        <div class="brands">
-          {s.brands.map((b, i) => (
-            <div class="brand" data-reveal style={`--d:${i * 0.07}s`}>
-              <p class="brand__name">{b.name}</p>
-              <p class="brand__country">{b.country}</p>
-              <p class="muted" style="font-size:15px">{b.text}</p>
-            </div>
-          ))}
-        </div>
+        <div class="sec-head"><div class="rv"><p class="label">Ассортимент</p><h2 class="h2 mt-s" id="list-title">{s.list.title}</h2></div></div>
+        <div class="tablist">{s.list.items.map((x) => <div class="rv"><b>{x.name}</b><p class="muted">{x.text}</p></div>)}</div>
       </div>
     </section>
   )}
 
-  <section class="section section--frost">
-    <div class="wrap wrap--narrow">
-      <div class="s-head" data-reveal><p class="eyebrow">Вопросы</p><h2 class="t-h2">Коротко о важном.</h2></div>
-      <div class="faq">
-        {s.faq.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><div>{f.a}</div></details>)}
+  {s.brands && (
+    <section class="sec" aria-labelledby="brands-title">
+      <div class="wrap">
+        <div class="sec-head"><div class="rv"><p class="label">Системы</p><h2 class="h2 mt-s" id="brands-title">С какими профилями работаем.</h2></div></div>
+        <div class="tablist">{s.brands.map((b) => <div class="rv"><b>{b.name}</b><p class="muted">{b.text}</p><span class="label">{b.country}</span></div>)}</div>
       </div>
-    </div>
-  </section>
-
-  {(s.slug === 'metalloplastik' || s.slug === 'aluminiy') && (
-    <Configurator kind={s.slug === 'aluminiy' ? 'alu' : 'pvc'} profiles={(s.brands ?? []).map((b) => b.name)} />
+    </section>
   )}
 
-  <LeadForm preselect={s.slug} title="Рассчитаем стоимость под ваш проект" />
-
-  <section class="section section--frost section--tight">
-    <div class="wrap">
-      <h2 class="t-h3" style="margin-bottom:24px">Другие направления</h2>
-      <div class="others">
-        {others.map((o) => (
-          <a class="other" href={`/${o.slug}`}>
-            <span class="other__img"><Picture src={o.image} alt="" widths={[160]} sizes="72px" formats={['avif', 'webp']} /></span>
-            <span><span style="font-weight:600;display:block">{o.title}</span><span class="muted t-small">{o.short}</span></span>
-          </a>
-        ))}
-      </div>
+  <section class="sec sec--paper" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <div class="split__aside rv"><p class="label">Вопросы</p><h2 class="h2 mt-s" id="faq-title">Частые вопросы.</h2></div>
+      <div class="faq rv">{s.faq.map((f) => <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
     </div>
   </section>
+
+  <section class="sec sec--tight" aria-labelledby="others-title">
+    <div class="wrap">
+      <h2 class="label" id="others-title">Другие направления</h2>
+      <div class="others mt-m">{services.filter((x) => x.slug !== s.slug).map((x) => <a href={`/${x.slug}`}><b>{x.title}</b><span aria-hidden="true">→</span></a>)}</div>
+    </div>
+  </section>
+
+  <LeadForm preselect={s.slug} title={`Рассчитаем: ${s.title.toLowerCase()}`} />
 </Base>

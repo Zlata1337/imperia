@@ -1,0 +1,77 @@
+---
+/** «Окно в руках» — 3D-конфигуратор (Three.js грузится лениво, см. src/three/studio.ts). */
+interface Props { material?: 'alu' | 'pvc'; lock?: boolean; title?: string }
+const { material = 'alu', lock = false, title = 'Соберите окно — и посмотрите, как оно устроено.' } = Astro.props;
+const colors = [
+  { v: 'anthracite', label: 'Антрацит', full: 'Антрацит, RAL 7016', c: '#383e42' },
+  { v: 'white', label: 'Белый', full: 'Белый, RAL 9016', c: '#efeeea' },
+  { v: 'black', label: 'Чёрный', full: 'Чёрный, RAL 9005', c: '#1f1f1f' },
+  { v: 'bronze', label: 'Бронза', full: 'Бронза', c: '#5d4a3a' },
+];
+const types = [
+  { v: 'fixed', l: 'Глухая' }, { v: 'tilt-turn', l: 'Поворотно-откидная' }, { v: 'turn-left', l: 'Поворотная, петли слева' },
+  { v: 'turn-right', l: 'Поворотная, петли справа' }, { v: 'slide', l: 'Раздвижная (алюминий)' },
+];
+const defaults = ['fixed', 'tilt-turn', 'fixed'];
+---
+<section class="sec sec--dark" id="studio" aria-labelledby="studio-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="label">Окно в руках · 3D</p><h2 class="h2 mt-s" id="studio-title">{title}</h2></div>
+      <p class="lead muted rv">Материал, цвет, размеры и открывание — модель перестраивается сразу. Поверните её, откройте створки или разберите на слои.</p>
+    </div>
+    <div class="studio" data-scene="studio">
+      <div class="studio__view">
+        <div data-canvas role="img" aria-label="Интерактивная 3D-модель окна по выбранным параметрам"></div>
+        <div class="studio__labels" data-labels aria-hidden="true"></div>
+        <p class="studio__fallback">3D-модель загружается. Если браузер не поддерживает WebGL, параметры всё равно можно выбрать и отправить в заявку.</p>
+        <p class="studio__hint" aria-hidden="true">Потяните, чтобы повернуть</p>
+        <div class="studio__acts">
+          <button type="button" data-open aria-pressed="false">Открыть</button>
+          <button type="button" data-explode aria-pressed="false">Разобрать</button>
+        </div>
+      </div>
+      <form class="studio__panel" data-studio-form onsubmit="return false">
+        {!lock && (
+          <fieldset><legend>Материал</legend><div class="choices">
+            <label class="choice"><input type="radio" name="material" value="alu" checked={material === 'alu'} /><span>Алюминий</span></label>
+            <label class="choice"><input type="radio" name="material" value="pvc" checked={material === 'pvc'} /><span>ПВХ</span></label>
+          </div></fieldset>
+        )}
+        {lock && <input type="hidden" name="material" value={material} />}
+        <fieldset><legend>Цвет профиля</legend><div class="choices">
+          {colors.map((c, i) => <label class="choice swatch" style={`--c:${c.c}`}><input type="radio" name="color" value={c.v} data-label={c.full} checked={material === 'pvc' ? c.v === 'white' : i === 0} /><span>{c.label}</span></label>)}
+        </div></fieldset>
+        <div class="lform__row" style="gap:20px">
+          <label class="range"><span class="small muted">Ширина, мм</span><output data-out="width">1500</output><input type="range" name="width" min="600" max="3000" step="50" value="1500" /></label>
+          <label class="range"><span class="small muted">Высота, мм</span><output data-out="height">1400</output><input type="range" name="height" min="600" max="2400" step="50" value="1400" /></label>
+        </div>
+        <fieldset><legend>Створки</legend><div class="choices">
+          {[1, 2, 3].map((n) => <label class="choice"><input type="radio" name="count" value={n} checked={n === 2} /><span>{n}</span></label>)}
+        </div></fieldset>
+        <div class="studio__sel">
+          {[0, 1, 2].map((i) => (
+            <label data-sash={i}><span class="sr-only">Створка {i + 1}</span>
+              <select name={`sash${i}`} aria-label={`Створка ${i + 1}: тип открывания`}>{types.map((t) => <option value={t.v} selected={t.v === defaults[i]}>{i + 1} — {t.l}</option>)}</select>
+            </label>
+          ))}
+        </div>
+        <p class="studio__sum" aria-live="polite"><b>Ваше окно</b><span data-summary>Алюминий · 1500 × 1400 мм · Антрацит, RAL 7016 · створки: глухая, поворотно-откидная</span></p>
+        <button class="btn" type="button" data-add>Добавить в заявку <span class="arr" aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+  // Подписи значений и видимость селектов створок — работают и без 3D
+  document.querySelectorAll<HTMLFormElement>('[data-studio-form]').forEach((f) => {
+    const sync = () => {
+      f.querySelectorAll<HTMLOutputElement>('[data-out]').forEach((o) => { const i = f.elements.namedItem(o.dataset.out!) as HTMLInputElement; o.textContent = i.value; });
+      const n = Number((f.querySelector('input[name="count"]:checked') as HTMLInputElement)?.value || 2);
+      f.querySelectorAll<HTMLElement>('[data-sash]').forEach((l) => { l.hidden = Number(l.dataset.sash) >= n; });
+      const alu = (f.elements.namedItem('material') as RadioNodeList | HTMLInputElement).value === 'alu';
+      f.querySelectorAll<HTMLOptionElement>('option[value="slide"]').forEach((o) => { o.disabled = !alu; if (!alu && o.selected) (o.parentElement as HTMLSelectElement).value = 'tilt-turn'; });
+    };
+    f.addEventListener('input', sync); sync();
+  });
+</script>

@@ -2,62 +2,70 @@
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import LeadForm from '../components/LeadForm.astro';
+import Studio from '../components/Studio.astro';
 import Partners from '../components/Partners.astro';
 import PostCard from '../components/PostCard.astro';
-import HeroV2 from '../components/HeroV2.astro';
-import { img, years, plural, stats, process, projects } from '../data/site';
+import { site, stats, process, projects, years, plural } from '../data/site';
 import { services } from '../data/services';
+import poster from '../assets/img/hero-poster.jpg';
 
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
-const fmt = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
-const yearsWord = plural(years, 'год', 'года', 'лет');
-const yearsText = ({ 30: 'Тридцать', 31: 'Тридцать один', 32: 'Тридцать два', 33: 'Тридцать три', 34: 'Тридцать четыре', 35: 'Тридцать пять' } as Record<number, string>)[years] ?? String(years);
-const anatomy = [
-  { k: '1', t: 'Профиль', text: 'Многокамерный профиль REHAU или Deceuninck: каждая воздушная камера — ещё один барьер для холода. В алюминии эту роль играет термовставка.' },
-  { k: '2', t: 'Армирование', text: 'Стальной усилитель внутри профиля держит геометрию десятилетиями: створка не провиснет, а окно не «поведёт» от жары.' },
-  { k: '3', t: 'Стеклопакет', text: 'Одна или две камеры, энергосберегающее стекло и аргон — по вашему выбору. Тепло остаётся в комнате, жара — снаружи.' },
-  { k: '4', t: 'Уплотнители', text: 'Контуры уплотнения по всему периметру створки. Тишина и отсутствие сквозняков и пыли — их работа.' },
-  { k: '5', t: 'Фурнитура', text: 'Австрийская MACO: поворотно-откидное открывание, тонкая регулировка проветривания и противовзломные решения.' },
-];
 const compare = [
-  { label: 'Срок службы', a: 'от 80 лет', p: 'десятилетия при простом уходе' },
-  { label: 'Сильная сторона', a: 'прочность, тонкий профиль, большие пролёты, негорючесть', p: 'тепло- и шумоизоляция, простой уход' },
-  { label: 'Цвет', a: 'любой RAL или анодирование', p: 'белый, ламинация под дерево, антрацит' },
-  { label: 'Где лучше всего', a: 'фасады, витражи, панорамы, балконы, коммерция', p: 'квартиры, частные дома, тёплые балконы' },
-  { label: 'Системы', a: 'Schüco · Alutech · Realit · СИАЛ', p: 'REHAU · Deceuninck · Brusbox' },
+  { k: 'Срок службы', a: 'от 80 лет', p: '40–60 лет' },
+  { k: 'Пролёты и стекло', a: 'витражи на этажи, тонкий профиль', p: 'окна и двери стандартных размеров' },
+  { k: 'Тепло', a: 'тёплая серия с терморазрывом или холодная', p: 'высокое за счёт многокамерного профиля' },
+  { k: 'Цвет', a: 'любой RAL, анодирование', p: 'белый, ламинация под дерево и цвет' },
+  { k: 'Лучше всего для', a: 'фасадов, панорам, террас, входных групп', p: 'квартир, домов, балконов' },
 ];
+const showcase = [projects[0], projects[1], projects[3]];
 ---
-<Base headerTheme="light">
-  <!-- 01 · HERO v2 «Разрез» -->
-  <HeroV2 />
-
-  <!-- 02 · Манифест -->
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow" data-reveal>Кто мы</p>
-      <p class="manifest" data-words style="margin-top:28px">{yearsText} {yearsWord} мы работаем со светом. Знаем, как впустить его в дом — <em>и не выпустить тепло.</em> Как подарить тишину квартире на шумном проспекте. Как сделать окно, которое переживёт моду.</p>
-      <a class="link-arrow" href="/o-kompanii" style="margin-top:40px" data-reveal>О компании <Icon name="arrow" /></a>
+<Base>
+  <!-- 01 · «Солнечные часы»: 3D-сцена, прокрутка = время суток -->
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="hero__stage" data-scene="daylight">
+      <div class="hero__poster"><Picture src={poster} alt="" widths={[768, 1280, 1920]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" /></div>
+      <div class="hero__canvas" data-canvas role="img" aria-label="3D-сцена: светлая комната с панорамным алюминиевым окном; при прокрутке солнце проходит по небу от утра к вечеру"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__bar" aria-hidden="true"><span>Краснодар · 45° с. ш.</span><span class="hero__track"><i></i></span><span>Прокрутите — пройдёт день</span></div>
+      <p class="hero__second" aria-hidden="true">{years} {plural(years, 'год', 'года', 'лет')} мы впускаем свет в дома Кубани — и не выпускаем тепло.</p>
+      <div class="hero__copy">
+        <div class="wrap">
+          <div class="hero__copy-main">
+            <p class="label">Империя Окон · с 1993 года</p>
+            <h1 id="hero-title" class="mt-s"><span class="display">Окна, фасады и витражи</span><span class="sr-only"> из алюминия и ПВХ в Краснодаре</span></h1>
+            <p class="lead hero__lede">Из алюминия и ПВХ — проектируем, производим и монтируем в Краснодаре и крае. Свет, тишина и тепло, которые служат десятилетиями.</p>
+            <div class="hero__cta">
+              <a class="btn" href="#lead">Рассчитать проект <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn--line tnum" href={site.phoneHref}>{site.phone}</a>
+            </div>
+          </div>
+          <div class="hero__hud" aria-hidden="true">
+            <div class="hud"><b data-time>07:30</b><span>Время</span></div>
+            <div class="hud"><b data-sun>12°</b><span>Высота солнца</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 03 · Продукция — v2 индекс-список -->
-  <section class="section" id="products">
-    <div class="wrap wrap--wide">
-      <div class="s-head s-head--split">
-        <div data-reveal><p class="eyebrow">01 — Продукция</p><h2 class="t-h2" style="margin-top:16px;max-width:16ch">Шесть направлений. Одна ответственность.</h2></div>
-        <p class="t-lead muted" data-reveal style="--d:.1s">Производим, устанавливаем и обслуживаем сами — от одного окна до фасада.</p>
+  <!-- 02 · Направления -->
+  <section class="sec" id="napravleniya" aria-labelledby="dir-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rv"><p class="label">01 · Продукция</p><h2 class="h2 mt-s" id="dir-title">Шесть направлений. Один подрядчик.</h2></div>
+        <p class="lead muted rv">От окна в квартире до фасада бизнес-центра: замер, проект, производство, монтаж и сервис — одна команда и одна ответственность.</p>
       </div>
-      <ol class="pindex" role="list">
+      <ol class="idx" role="list">
         {services.map((s, i) => (
-          <li>
-            <a class="pindex__row" href={`/${s.slug}`}>
-              <span class="pindex__n">{String(i + 1).padStart(2, '0')}</span>
-              <span class="pindex__title">{s.title}</span>
-              <span class="pindex__meta"><span class="pindex__kicker">{s.kicker}</span><span class="pindex__text">{s.short}</span></span>
-              <Picture src={s.image} alt="" widths={[320, 560]} sizes="240px" formats={['avif', 'webp']} pictureAttributes={{ class: 'pindex__img' }} loading="lazy" />
-              <span class="pindex__go" aria-hidden="true">→</span>
+          <li class="rv">
+            <a class="idx__row" href={`/${s.slug}`}>
+              <span class="idx__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="idx__t">{s.title}</span>
+              <span class="idx__m"><b>{s.kicker}</b><span>{s.short}</span></span>
+              <span class="idx__go" aria-hidden="true">→</span>
+              <span class="idx__img" aria-hidden="true"><Picture src={s.image} alt="" widths={[400, 640]} sizes="320px" formats={['avif', 'webp']} /></span>
+              <span class="idx__thumb ph-img" aria-hidden="true"><Picture src={s.image} alt="" widths={[480, 800]} sizes="100vw" formats={['avif', 'webp']} /></span>
             </a>
           </li>
         ))}
@@ -65,135 +73,83 @@ const compare = [
     </div>
   </section>
 
-  <!-- 04 · Алюминий или ПВХ — v2 техническая таблица -->
-  <section class="section section--dark" id="compare" data-dark>
-    <div class="wrap wrap--wide">
-      <div class="s-head s-head--split" data-reveal>
-        <div><p class="eyebrow">02 — Сравнение</p><h2 class="t-h2" style="margin-top:16px">Алюминий или ПВХ?</h2></div>
-        <p class="t-lead muted">Два материала, две философии. Точный выбор сделаем на замере, а пока коротко о главном.</p>
-      </div>
-      <table class="ctable">
-        <caption class="sr-only">Сравнение алюминиевых и ПВХ-конструкций</caption>
-        <thead>
-          <tr>
-            <td></td>
-            <th scope="col"><svg class="ctable__ico" viewBox="0 0 60 40" aria-hidden="true"><rect x="2" y="6" width="22" height="28" /><rect x="36" y="6" width="22" height="28" /><rect class="tb" x="24" y="13" width="12" height="4" /><rect class="tb" x="24" y="23" width="12" height="4" /></svg><span>Алюминий</span><small>фасады, витражи, панорамы</small></th>
-            <th scope="col"><svg class="ctable__ico" viewBox="0 0 60 40" aria-hidden="true"><rect x="2" y="6" width="56" height="28" /><path d="M16 6v28M30 6v28M44 6v28" opacity=".5" /></svg><span>ПВХ</span><small>квартиры и частные дома</small></th>
-          </tr>
-        </thead>
-        <tbody>
-          {compare.map((r, i) => (
-            <tr>
-              <th scope="row"><span class="ctable__n">{String(i + 1).padStart(2, '0')}</span>{r.label}</th>
-              <td data-th="Алюминий">{r.a}</td>
-              <td data-th="ПВХ">{r.p}</td>
-            </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr><td></td><td><a class="link-arrow" href="/aluminiy">Подробнее об алюминии <Icon name="arrow" /></a></td><td><a class="link-arrow" href="/metalloplastik">Подробнее о ПВХ <Icon name="arrow" /></a></td></tr>
-        </tfoot>
-      </table>
-    </div>
-  </section>
+  <!-- 03 · 3D-конфигуратор -->
+  <Studio />
 
-  <!-- 05 · Анатомия окна -->
-  <section class="section section--frost" id="anatomy">
+  <!-- 04 · Алюминий или ПВХ -->
+  <section class="sec" aria-labelledby="cmp-title">
     <div class="wrap">
-      <div class="s-head" data-reveal><p class="eyebrow">Анатомия окна</p><h2 class="t-h2" style="max-width:18ch">Хорошее окно — это пять слоёв точности.</h2></div>
-      <div class="anatomy" data-anatomy>
-        <div class="anatomy__visual" aria-hidden="true">
-          <div class="stack" data-stack>
-            <div class="layer layer--hardware" data-layer="5" style="--i:0"><i style="left:-5px;top:40%;width:10px;height:20%"></i><i style="right:-4px;top:10%;width:8px;height:11%"></i><i style="right:-4px;bottom:10%;width:8px;height:11%"></i></div>
-            <div class="layer layer--gasket" data-layer="4" style="--i:1"></div>
-            <div class="layer layer--glass" data-layer="3" style="--i:2"></div>
-            <div class="layer layer--steel" data-layer="2" style="--i:3"></div>
-            <div class="layer layer--profile" data-layer="1" style="--i:4"></div>
-          </div>
-        </div>
-        <div class="steps">
-          {anatomy.map((s) => (
-            <div class="step" data-step={s.k}>
-              <p class="step__n">0{s.k}</p>
-              <h3 class="t-h3">{s.t}</h3>
-              <p class="muted" style="margin-top:10px;max-width:40ch;font-size:18px">{s.text}</p>
-            </div>
-          ))}
-        </div>
+      <div class="sec-head">
+        <div class="rv"><p class="label">02 · Выбор материала</p><h2 class="h2 mt-s" id="cmp-title">Алюминий или ПВХ?</h2></div>
+        <p class="lead muted rv">Честное сравнение без «лучше / хуже»: у каждого материала своя задача. Не уверены — инженер подскажет на замере.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- 06 · Цифры -->
-  <section class="section">
-    <div class="wrap">
-      <div class="s-head" data-reveal><p class="eyebrow">В цифрах</p><h2 class="t-h2" style="max-width:16ch">Доверие, которое измеряется годами.</h2></div>
-      <div class="stats">
-        {stats.map((s, i) => (
-          <div class="stat" data-reveal style={`--d:${i * 0.1}s`}>
-            <div class="stat__value text-ink-grad"><span data-count data-to={s.to} data-suffix={s.suffix}>{fmt(s.to)}{s.suffix}</span></div>
-            <p class="stat__label muted">{s.label}</p>
-          </div>
+      <div class="cmp" role="table" aria-label="Сравнение алюминия и ПВХ">
+        <div class="cmp__row cmp__head" role="row"><span role="columnheader" class="sr-only">Параметр</span><div role="columnheader">Алюминий<small>Schüco · Alutech · Realit · СИАЛ</small></div><div role="columnheader">ПВХ<small>REHAU · Deceuninck · Brusbox</small></div></div>
+        {compare.map((r) => (
+          <div class="cmp__row rv" role="row"><span role="rowheader">{r.k}</span><div class="cmp__cell" role="cell" data-k="Алюминий">{r.a}</div><div class="cmp__cell" role="cell" data-k="ПВХ">{r.p}</div></div>
         ))}
       </div>
+      <p class="mt-m rv"><a class="link" href="/aluminiy">Алюминиевые конструкции <span class="arr" aria-hidden="true">→</span></a>&ensp;&ensp;<a class="link" href="/metalloplastik">Окна ПВХ <span class="arr" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
-  <!-- 07 · Путь заказа -->
-  <section class="section section--frost">
+  <!-- 05 · Цифры -->
+  <section class="sec sec--paper" aria-labelledby="fig-title">
     <div class="wrap">
-      <div class="s-head s-head--split">
-        <div data-reveal><p class="eyebrow">04 — Как мы работаем</p><h2 class="t-h2" style="margin-top:16px;max-width:15ch">От замера до сервиса — одна команда.</h2></div>
-        <p class="t-lead muted" data-reveal style="--d:.1s">Вы общаетесь с одной компанией на всех этапах. Без посредников и субподрядчиков, которые «не в курсе».</p>
+      <div class="sec-head">
+        <div class="rv"><p class="label">03 · Компания</p><h2 class="h2 mt-s" id="fig-title">С 1993 года — на одном месте и под одним именем.</h2></div>
+        <p class="lead muted rv">Собственное производство и собственные монтажные бригады в Краснодаре. Отвечаем за каждый этап сами.</p>
       </div>
-      <ol class="plist" role="list">
-        {process.map((p, i) => (
-          <li class="plist__item" data-reveal style={`--d:${i * 0.05}s`}>
-            <span class="plist__n">{p.n}<span aria-hidden="true"> / {String(process.length).padStart(2, '0')}</span></span>
-            <h3 class="plist__title">{p.title}</h3>
-            <p class="plist__text">{p.text}</p>
-          </li>
-        ))}
+      <div class="figs">
+        {stats.map((s) => <div class="fig rv"><b>{s.to.toLocaleString('ru-RU')}{s.suffix}</b><p>{s.label}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · Процесс -->
+  <section class="sec" aria-labelledby="proc-title">
+    <div class="wrap split">
+      <div class="split__aside rv">
+        <p class="label">04 · Как мы работаем</p>
+        <h2 class="h2 mt-s" id="proc-title">Пять шагов от замера до сервиса.</h2>
+        <p class="lead muted mt-m">Замер и расчёт — бесплатно. Сроки и стоимость фиксируем в договоре.</p>
+      </div>
+      <ol class="steps" role="list">
+        {process.map((p) => <li class="step rv"><span class="step__n">{p.n}</span><h3 class="h3">{p.title}</h3><p class="muted">{p.text}</p></li>)}
       </ol>
     </div>
   </section>
 
-  <!-- 08 · Проекты -->
-  <section class="section">
-    <div class="wrap wrap--wide">
-      <div class="s-head s-head--split">
-        <div data-reveal><p class="eyebrow">Проекты</p><h2 class="t-h2" style="margin-top:16px">8&nbsp;900 объектов. Вот некоторые.</h2></div>
-        <div data-reveal style="--d:.1s"><a class="btn btn--ghost" href="/portfolio">Все проекты <Icon name="arrow" /></a></div>
+  <!-- 07 · Проекты -->
+  <section class="sec sec--paper" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rv"><p class="label">05 · Проекты</p><h2 class="h2 mt-s" id="proj-title">Работы, за которые не стыдно через двадцать лет.</h2></div>
+        <p class="rv"><a class="link" href="/portfolio">Все проекты <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
-      <div class="projects projects--3">
-        {projects.slice(0, 3).map((p, i) => (
-          <a class="project" href="/portfolio" data-parallax data-reveal style={`--d:${i * 0.08}s`}>
-            <Picture src={p.image} alt={p.text} widths={[480, 800, 1200]} sizes="(min-width:1068px) 40vw, (min-width:834px) 50vw, 100vw" formats={['avif', 'webp']} />
-            <div class="project__meta">
-              <span class="project__tag glass glass--dark">{p.type}</span>
-              <h3 class="t-h3">{p.title}</h3>
-              <p style="opacity:.75;margin-top:4px;font-size:15px">{p.text}</p>
-            </div>
+      <div class="proj">
+        {showcase.map((p, i) => (
+          <a class="pcard rv" href="/portfolio">
+            <div class="ph-img"><Picture src={p.image} alt={p.text} widths={[640, 960, 1400]} sizes={i === 0 ? '(min-width:900px) 57vw, 100vw' : '(min-width:900px) 42vw, 100vw'} formats={['avif', 'webp']} /></div>
+            <div class="pcard__cap"><h3 class="h3">{p.title}</h3><span>{p.type}</span></div>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 09 · Партнёры -->
   <Partners />
 
-  <!-- 10 · Заявка -->
-  <LeadForm />
-
-  <!-- 11 · Журнал -->
-  <section class="section">
+  <!-- 09 · Журнал -->
+  <section class="sec sec--paper" aria-labelledby="blog-title">
     <div class="wrap">
-      <div class="s-head s-head--split">
-        <div data-reveal><p class="eyebrow">Журнал</p><h2 class="t-h2" style="margin-top:16px">Разбираемся в окнах — вместе с вами.</h2></div>
-        <div data-reveal style="--d:.1s"><a class="btn btn--ghost" href="/blog">Все статьи <Icon name="arrow" /></a></div>
+      <div class="sec-head">
+        <div class="rv"><p class="label">06 · Журнал</p><h2 class="h2 mt-s" id="blog-title">Об окнах — просто и по делу.</h2></div>
+        <p class="rv"><a class="link" href="/blog">Все статьи <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
-      <div class="posts">{posts.map((p, i) => <PostCard post={p} i={i} />)}</div>
+      <div class="posts">{posts.map((p) => <PostCard post={p} />)}</div>
     </div>
   </section>
+
+  <LeadForm />
 </Base>

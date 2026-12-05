@@ -46,7 +46,7 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/#products', label: 'Продукция', mega: true },
+  { href: '/#napravleniya', label: 'Продукция' },
   { href: '/portfolio', label: 'Проекты' },
   { href: '/o-kompanii', label: 'О компании' },
   { href: '/blog', label: 'Журнал' },
@@ -96,3 +96,13 @@ export const absUrl = (p: string, siteUrl: URL | undefined) => {
   const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   return new URL(b && p.startsWith(b + '/') ? p : b + p, siteUrl).href;
 };
+
+/** Бренды по категориям (список брендов — с прежнего сайта). */
+export const partnerGroups = [
+  { k: 'ПВХ-профиль', items: ['REHAU', 'Deceuninck', 'Brusbox'] },
+  { k: 'Алюминиевые системы', items: ['Schüco', 'Alutech', 'Realit', 'СИАЛ'] },
+  { k: 'Фурнитура', items: ['MACO'] },
+  { k: 'Мансардные окна', items: ['VELUX'] },
+  { k: 'Ворота', items: ['Hörmann', 'DoorHan'] },
+  { k: 'Кондиционеры', items: ['Mitsubishi', 'Panasonic', 'Toshiba', 'General'] },
+];

@@ -1,53 +1,30 @@
 ---
-import { routePath } from '../data/site';
-import { Image } from 'astro:assets';
-import Logo from './Logo.astro';
-import Icon from './Icon.astro';
-import { site, nav } from '../data/site';
+import { site, nav, routePath } from '../data/site';
 import { services } from '../data/services';
-interface Props { theme?: 'light' | 'dark' }
-const { theme = 'light' } = Astro.props;
 const path = routePath(Astro.url.pathname);
+const isCurrent = (href: string) => href !== '/#napravleniya' && (path === href || (href !== '/' && path.startsWith(href + '/')));
 ---
-<header class:list={['site-header', theme === 'dark' && 'is-dark']} data-header>
-  <nav class:list={['nav glass', theme === 'dark' && 'glass--dark']} aria-label="Основная навигация" data-spec>
-    <a href="/" class="nav__logo" aria-label="Империя Окон — на главную"><Logo /></a>
-    <ul class="nav__links">
-      {nav.map((n) => (
-        <li><a class:list={['nav__link', n.mega && 'js-mega']} href={n.href} aria-current={path === n.href ? 'page' : n.href !== '/' && path.startsWith(n.href + '/') ? 'location' : undefined}>{n.label}</a></li>
-      ))}
-    </ul>
-    <a class="nav__phone" href={site.phoneHref}>{site.phone}</a>
-    <a class="btn btn--primary btn--sm nav__cta" href="/kontakti#lead" data-lead-link>Рассчитать</a>
-    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню" data-burger><span></span><span></span></button>
-  </nav>
-  <div class="mega" aria-label="Продукция">
-    <div class:list={['mega__panel glass', theme === 'dark' && 'glass--dark']} data-mega-panel>
-      {services.map((s) => (
-        <a class="mega__item" href={`/${s.slug}`}>
-          <span class="mega__thumb"><Image src={s.image} alt="" width={128} height={128} loading="lazy" /></span>
-          <span><span class="mega__title">{s.title}</span><br /><span class="mega__text">{s.short}</span></span>
-        </a>
-      ))}
+<header class="hdr" data-header>
+  <div class="wrap hdr__in">
+    <a class="wordmark" href="/" aria-label="Империя Окон — на главную">Империя Окон<small>Краснодар · с 1993</small></a>
+    <nav class="nav" aria-label="Основное меню">
+      {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="hdr__act">
+      <a class="hdr__phone" href={site.phoneHref}>{site.phone}</a>
+      <a class="btn" href="#lead">Рассчитать проект <span class="arr" aria-hidden="true">→</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>Меню <i aria-hidden="true"></i></button>
     </div>
   </div>
 </header>
-
-<div class="mobile-menu" id="mobile-menu" aria-label="Меню">
-  <p class="mobile-menu__label">Продукция</p>
-  <ul class="mobile-menu__group">
-    {services.map((s, i) => <li style={`--i:${i}`}><a class="mobile-menu__small" href={`/${s.slug}`}>{s.title}</a></li>)}
-  </ul>
-  <p class="mobile-menu__label">Компания</p>
-  <ul class="mobile-menu__group">
-    {nav.filter((n) => !n.mega).map((n, i) => <li style={`--i:${i + 6}`}><a class="mobile-menu__big" href={n.href}>{n.label}</a></li>)}
-  </ul>
-  <ul class="mobile-menu__group">
-    <li style="--i:11"><a class="btn btn--primary" href={site.phoneHref}><Icon name="phone" /> {site.phone}</a></li>
-  </ul>
+<div class="menu" id="menu" data-menu>
+  <nav class="menu__list" aria-label="Меню">
+    {services.map((s, i) => <a href={`/${s.slug}`}>{s.nav}<small>{String(i + 1).padStart(2, '0')}</small></a>)}
+    {nav.slice(1).map((n) => <a href={n.href}>{n.label}<small>→</small></a>)}
+  </nav>
+  <div class="menu__foot">
+    <a class="btn" href="#lead">Рассчитать проект <span class="arr" aria-hidden="true">→</span></a>
+    <a class="h3 tnum" href={site.phoneHref}>{site.phone}</a>
+    <span class="muted small">{site.hours} · {site.hoursNote}</span>
+  </div>
 </div>
-
-<nav class="dock glass" data-dock aria-label="Быстрые действия">
-  <a class="btn btn--ghost btn--sm" href={site.phoneHref}><Icon name="phone" /> Позвонить</a>
-  <a class="btn btn--primary btn--sm" href="/kontakti#lead" data-lead-link>Рассчитать стоимость</a>
-</nav>

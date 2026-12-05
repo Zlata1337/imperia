@@ -1,7 +1,7 @@
 # Империя Окон — сайт нового поколения
 
 Полный редизайн [imperia-kuban.ru](https://imperia-kuban.ru) — окна, двери, фасады и витражи из алюминия и ПВХ, Краснодар, с 1993 года.
-Концепция **«Свет в идеальной форме»**: Apple-подобная типографика, Liquid Glass-интерфейс, смысловые анимации (створка открывается по скроллу).
+Актуальная версия — **v3 «Дневной свет»** (декабрь 2026): 3D-сцена «Солнечные часы» (прокрутка = время суток, свет и тени в комнате с панорамным окном), 3D-конфигуратор «Окно в руках» (вращение, открывание створок, разбор на слои), сдержанная корпоративная типографика. Подробно — [docs/08-v3-concept.md](docs/08-v3-concept.md).
 
 > 🔎 **Живое превью:** https://zlata1337.github.io/imperia/ (обновляется автоматически при пуше в `main`, закрыто от индексации)
 >
@@ -22,9 +22,10 @@
 
 > **Дизайн v2 «Конструкция»** — концепция, план и чек-лист: [docs/06-redesign-v2.md](docs/06-redesign-v2.md)
 
-## Стек
-**Astro 7** (SSG, 0 KB JS по умолчанию) · **Vite 8** · **TypeScript** · **Tailwind CSS 4** · **GSAP 3.15 + ScrollTrigger** (подгружается лениво только на страницах со сценами) ·
-**Lenis** (инерционный скролл) · нативные **View Transitions** · `astro:assets` + sharp (AVIF/WebP) · **Inter Variable** (self-hosted) · `@astrojs/sitemap` · Node 26 LTS.
+## Стек (v3)
+**Astro 7.4** (SSG, острова) · **TypeScript** · **Three.js r187** (WebGL2, процедурная геометрия, грузится лениво) · современный CSS без фреймворка (cascade layers, nesting, container queries, `:has()`, **scroll-driven animations**) ·
+нативные **межстраничные View Transitions** · **Speculation Rules** (prerender) · **Lenis** · `astro:assets` + sharp (AVIF/WebP) · **Geologica Variable** (self-hosted) · `@astrojs/sitemap` · Vercel Function → Telegram · Playwright + axe (QA-гейт) · Node 26.
+JS ядра — 9 KB gzip; 3D — отдельный ленивый чанк (~144 KB gzip), не блокирует первую отрисовку.
 
 ## Быстрый старт
 ```bash
@@ -37,16 +38,18 @@ npm run build  # → dist/
 ## Структура
 ```
 src/
-  assets/img/          изображения (оптимизируются при сборке)
-  components/          Header, Footer, LeadForm, Partners, PostCard, Logo, Icon
+  assets/img/          изображения (оптимизируются при сборке); hero-poster.jpg — первый кадр 3D-сцены (npm run poster)
+  components/          Header, Footer, LeadForm, Studio (3D-конфигуратор), Partners, PostCard
   content/blog/        статьи журнала (Markdown)
-  data/site.ts         контакты, навигация, цифры, этапы, проекты
+  data/site.ts         контакты, навигация, цифры, этапы, проекты, партнёры
   data/services.ts     контент 6 направлений (единый источник для страниц услуг)
-  layouts/Base.astro   <head>, SEO, JSON-LD, шапка/подвал
-  pages/               маршруты (URL совпадают со старым сайтом)
-  scripts/app.ts       движок интерактива и анимаций
-  styles/global.css    дизайн-токены и все стили компонентов
-docs/                  правила, бренд, дизайн-система, пайплайн, скриншоты
+  layouts/Base.astro   <head>, SEO, JSON-LD, Speculation Rules, шапка/подвал
+  pages/               главная, [service], о компании, проекты, контакты, журнал, 404, политика
+  scripts/core.ts      ядро: Lenis, шапка, меню, проявление, маска телефона, заявка, ленивый запуск 3D
+  styles/main.css      дизайн-система v3 (токены, компоненты, секции, анимации, View Transitions)
+  three/               window-model.ts (параметрическое окно) · daylight.ts («Солнечные часы») · studio.ts (конфигуратор)
+api/lead.ts            Vercel Function: заявка → Telegram (тесты: tests/lead-api.test.ts)
+qa/                    qa.mjs (QA-гейт: переполнение, H1, консоль, axe, скриншоты), poster.mjs, stitch.py
 ```
 
 ## Как редактировать контент

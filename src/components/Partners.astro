@@ -1,28 +1,14 @@
 ---
-// v2: бренды сгруппированы по категориям (таблица вместо бегущей строки).
-// Список брендов — с прежнего сайта; категории — профиль самих брендов.
-const groups = [
-  { k: 'ПВХ-профиль', items: ['REHAU', 'Deceuninck', 'Brusbox'] },
-  { k: 'Алюминиевые системы', items: ['Schüco', 'Alutech', 'Realit', 'СИАЛ'] },
-  { k: 'Фурнитура', items: ['MACO'] },
-  { k: 'Мансардные окна', items: ['VELUX'] },
-  { k: 'Ворота', items: ['Hörmann', 'DoorHan'] },
-  { k: 'Кондиционеры', items: ['Mitsubishi', 'Panasonic', 'Toshiba', 'General'] },
-];
+import { partnerGroups } from '../data/site';
 ---
-<section class="section section--tight" aria-labelledby="partners-title">
-  <div class="wrap wrap--wide">
-    <div class="s-head s-head--split">
-      <div><p class="eyebrow">06 — Партнёры</p><h2 class="t-h2" id="partners-title" style="margin-top:16px;max-width:18ch">Системы, с которыми мы работаем.</h2></div>
-      <p class="t-lead muted">Производители, которые задают мировой стандарт качества.</p>
+<section class="sec" aria-labelledby="partners-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="label">Партнёры</p><h2 class="h2 mt-s" id="partners-title">Системы, которым доверяет мир.</h2></div>
+      <p class="lead muted rv">Работаем с производителями, которые задают стандарт отрасли, — и отвечаем за результат сами.</p>
     </div>
     <dl class="brands">
-      {groups.map((g, i) => (
-        <div class="brands__row">
-          <dt><span class="brands__n">{String(i + 1).padStart(2, '0')}</span>{g.k}</dt>
-          <dd><ul role="list">{g.items.map((b) => <li>{b}</li>)}</ul></dd>
-        </div>
-      ))}
+      {partnerGroups.map((g) => <div class="brands__row rv"><dt>{g.k}</dt><dd>{g.items.map((b) => <span>{b}</span>)}</dd></div>)}
     </dl>
   </div>
 </section>

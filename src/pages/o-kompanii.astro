@@ -1,70 +1,38 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Partners from '../components/Partners.astro';
-import { img, stats, advantages, yearsLabel } from '../data/site';
-import { services } from '../data/services';
-const fmt = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
+import { stats, process, advantages, img, years } from '../data/site';
 ---
-<Base title="О компании" description={`ООО «Империя окон» — ${yearsLabel} на рынке светопрозрачных конструкций Краснодара. Собственное производство, монтажные бригады, европейское качество.`} image={img.factory}>
-  <section class="svc-hero">
+<Base title="О компании" description={`«Империя Окон» — ${years} лет на рынке светопрозрачных конструкций Краснодара: собственное производство, монтажные бригады и сервис.`} image={img.factory}>
+  <header class="ph">
     <div class="wrap">
-      <h1 data-reveal><span class="h1-kicker">О компании</span><span class="t-display" style="display:block;max-width:13ch">{yearsLabel}. Свет, тепло и точность.</span></h1>
-      <p class="t-lead muted" style="max-width:52ch;margin-top:32px" data-reveal>ООО «Империя окон» работает с августа 1993 года и входит в число крупнейших компаний на рынке светопрозрачных конструкций. Мы сами проектируем, производим, устанавливаем и обслуживаем — поэтому отвечаем за результат целиком.</p>
+      <p class="label">О компании</p>
+      <h1 class="display">Тридцать с лишним лет мы работаем со светом.</h1>
+      <p class="lead muted">«Империя Окон» основана в августе 1993 года в Краснодаре. Сегодня это собственное производство, штатные монтажные бригады и сервис — для квартир, частных домов и коммерческих зданий.</p>
     </div>
-    <div class="wrap wrap--wide" style="margin-top:clamp(40px,6vw,72px)">
-      <div class="svc-hero__media" data-parallax><Picture src={img.factory} alt="Производственный цех с алюминиевыми и ПВХ-профилями" widths={[640, 960, 1376]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" /></div>
+    <div class="wrap"><div class="ph__media ph-img"><Picture src={img.factory} alt="Производственный цех: стеллажи с алюминиевым и ПВХ-профилем, станок для резки" widths={[768, 1280, 1920]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" /></div></div>
+  </header>
+
+  <section class="sec sec--tight" aria-label="Компания в цифрах">
+    <div class="wrap figs">{stats.map((s) => <div class="fig rv"><b>{s.to.toLocaleString('ru-RU')}{s.suffix}</b><p>{s.label}</p></div>)}</div>
+  </section>
+
+  <section class="sec sec--paper" aria-labelledby="adv-title">
+    <div class="wrap">
+      <div class="sec-head"><div class="rv"><p class="label">Принципы</p><h2 class="h2 mt-s" id="adv-title">Как мы понимаем хорошую работу.</h2></div></div>
+      <div class="feats">{advantages.map((a, i) => <div class="feat rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><h3 class="h3">{a.title}</h3><p class="muted">{a.text}</p></div>)}</div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="stats">
-        {stats.map((s, i) => (
-          <div class="stat" data-reveal style={`--d:${i * 0.1}s`}>
-            <div class="stat__value text-ink-grad"><span data-count data-to={s.to} data-suffix={s.suffix}>{fmt(s.to)}{s.suffix}</span></div>
-            <p class="stat__label muted">{s.label}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--dark" data-dark>
-    <div class="wrap">
-      <p class="eyebrow" data-reveal>Миссия</p>
-      <p class="manifest text-steel" data-reveal style="margin-top:28px;max-width:24ch">Дать людям продукт европейского качества — сделанный здесь, на передовом оборудовании, с вниманием к каждой детали.</p>
-      <p class="t-lead muted" style="margin-top:32px;max-width:52ch" data-reveal>При создании производства мы сделали ставку только на передовые технологии и оборудование. Так и работаем все эти годы: остекляем дома и предприятия, за которые не стыдно.</p>
-    </div>
-  </section>
-
-  <section class="section section--frost">
-    <div class="wrap">
-      <div class="s-head" data-reveal><p class="eyebrow">Принципы</p><h2 class="t-h2" style="max-width:18ch">Почему нам доверяют.</h2></div>
-      <div class="features" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-        {advantages.map((a, i) => (
-          <div class="feature" data-reveal style={`--d:${i * 0.07}s`}><span class="feature__dot" aria-hidden="true"></span><h3 class="t-h3" style="font-size:22px">{a.title}</h3><p class="muted">{a.text}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="s-head" data-reveal><p class="eyebrow">Направления</p><h2 class="t-h2">Что мы делаем.</h2></div>
-      <div class="others">
-        {services.map((o) => (
-          <a class="other" href={`/${o.slug}`} style="background:var(--color-frost)">
-            <span class="other__img"><Picture src={o.image} alt="" widths={[160]} sizes="72px" formats={['avif', 'webp']} /></span>
-            <span><span style="font-weight:600;display:block">{o.title}</span><span class="muted t-small">{o.short}</span></span>
-          </a>
-        ))}
-      </div>
+  <section class="sec" aria-labelledby="proc-title">
+    <div class="wrap split">
+      <div class="split__aside rv"><p class="label">Процесс</p><h2 class="h2 mt-s" id="proc-title">Один подрядчик на весь путь.</h2></div>
+      <ol class="steps" role="list">{process.map((p) => <li class="step rv"><span class="step__n">{p.n}</span><h3 class="h3">{p.title}</h3><p class="muted">{p.text}</p></li>)}</ol>
     </div>
   </section>
 
   <Partners />
-  <LeadForm title="Обсудим ваш проект" />
+  <LeadForm />
 </Base>
