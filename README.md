@@ -15,6 +15,7 @@
 | [docs/03-sitemap-and-content.md](docs/03-sitemap-and-content.md) | Карта сайта, URL, сценарий главной |
 | [docs/04-pipeline.md](docs/04-pipeline.md) | Стек, команды, git-процесс, бюджеты скорости, чек-лист, деплой |
 | [docs/05-handover.md](docs/05-handover.md) | **Как запустить:** Vercel, домен, заявки в Telegram, чек-лист до запуска |
+| [docs/07-audit-2026-12-06.md](docs/07-audit-2026-12-06.md) | Аудит 6 декабря 2026: карта архитектуры, статус v2 по экранам, находки, план |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Что сделано и что дальше |
 | [CHANGELOG.md](CHANGELOG.md) | Журнал всех сессий |
 
