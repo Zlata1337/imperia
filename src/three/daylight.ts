@@ -14,10 +14,10 @@ import { buildWindow } from './window-model';
 
 const KEYS = [0, 0.22, 0.5, 0.78, 1];
 const SUN = ['#ff9f5a', '#ffd9b0', '#fff3e4', '#ffd29c', '#ff8a45'].map((c) => new Color(c));
-const SUN_I = [2.2, 3.4, 3.8, 3.3, 2.0];
+const SUN_I = [4.2, 6.0, 6.4, 5.8, 3.8];
 const SKY_TOP = ['#8aa3c7', '#86acd9', '#79a4da', '#90a9cf', '#5f6f9a'].map((c) => new Color(c));
 const SKY_HOR = ['#f3c9a2', '#e6edf1', '#e3ecf3', '#f1d6b8', '#f2a36f'].map((c) => new Color(c));
-const HEMI_I = [0.45, 0.7, 0.8, 0.68, 0.4];
+const HEMI_I = [0.28, 0.42, 0.48, 0.4, 0.25];
 
 function sample<T extends Color | number>(arr: T[], t: number): T {
   let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1]) i++;
@@ -47,7 +47,7 @@ export function mountDaylight(root: HTMLElement) {
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.22;
+  scene.environmentIntensity = 0.14;
 
   // Комната: ширина 9, высота 3.3, глубина 8. Стена с проёмом — в плоскости z = 0, интерьер — z > 0.
   const RW = 9, RH = 3.3, RD = 8;
@@ -77,15 +77,13 @@ export function mountDaylight(root: HTMLElement) {
   // Мебель — для масштаба: низкая каменная скамья и столик
   const bench = new Mesh(new RoundedBoxGeometry(2.6, 0.42, 0.6, 3, 0.03), new MeshStandardMaterial({ color: '#bdb3a4', roughness: 0.85 }));
   bench.position.set(-2.2, 0.21, 1.6); bench.castShadow = true; bench.receiveShadow = true; scene.add(bench);
-  const table = new Mesh(new RoundedBoxGeometry(0.8, 0.36, 0.8, 3, 0.02), new MeshStandardMaterial({ color: '#2a2a2a', roughness: 0.5, metalness: 0.2 }));
-  table.position.set(1.9, 0.18, 2.6); table.castShadow = true; table.receiveShadow = true; scene.add(table);
 
   // Небо — градиентная сфера
   const skyMat = new ShaderMaterial({
     side: BackSide, depthWrite: false,
-    uniforms: { top: { value: new Color() }, horizon: { value: new Color() } },
+    uniforms: { top: { value: new Color() }, horizon: { value: new Color() }, gain: { value: 2.4 } },
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: 'uniform vec3 top; uniform vec3 horizon; varying vec3 vP; void main(){ float h = clamp(vP.y*1.6+0.08,0.0,1.0); gl_FragColor = vec4(mix(horizon, top, pow(h,0.7)), 1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 horizon; uniform float gain; varying vec3 vP; void main(){ float h = clamp(vP.y*1.6+0.08,0.0,1.0); gl_FragColor = vec4(mix(horizon, top, pow(h,0.7)) * gain, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
   });
   const sky = new Mesh(new SphereGeometry(90, 32, 16), skyMat); scene.add(sky);
 
@@ -115,7 +113,7 @@ export function mountDaylight(root: HTMLElement) {
     renderer.setSize(w, h, false);
     const aspect = w / h;
     camera.aspect = aspect;
-    camera.fov = aspect < 0.8 ? 62 : aspect < 1.2 ? 50 : 40;
+    camera.fov = aspect < 0.8 ? 58 : aspect < 1.2 ? 50 : 40;
     camera.updateProjectionMatrix();
     kick();
   }
@@ -143,7 +141,7 @@ export function mountDaylight(root: HTMLElement) {
     px += (tpx - px) * 0.06; py += (tpy - py) * 0.06;
     apply(cur);
     const aspect = w / h;
-    const z = (aspect < 0.8 ? 7.4 : aspect < 1.2 ? 6.8 : 6.3) - 1.3 * scrollP;
+    const z = (aspect < 0.8 ? 6.2 : aspect < 1.2 ? 6.6 : 6.3) - 1.3 * scrollP;
     camera.position.set(px * 0.35, 1.55 + py * 0.12, z);
     camera.lookAt(look.x + px * 0.15, look.y, look.z);
     renderer.render(scene, camera);

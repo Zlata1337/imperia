@@ -240,18 +240,19 @@
   /* 3D-конфигуратор */
   .studio { display: grid; gap: 24px; }
   @media (min-width: 1100px) { .studio { grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; } }
-  .studio__view { position: relative; min-height: 420px; height: min(78svh, 760px); border-radius: var(--r); background: radial-gradient(120% 90% at 50% 30%, #2a2c30 0%, #17191c 55%, #101113 100%); overflow: hidden; touch-action: pan-y; }
+  .studio__view { position: relative; min-height: 380px; height: min(74svh, 740px); border-radius: var(--r); background: radial-gradient(110% 85% at 50% 35%, #f4f2ee 0%, #e6e3dc 60%, #d9d5cd 100%); color: var(--ink); overflow: hidden; touch-action: pan-y; }
   .studio__view [data-canvas] { position: absolute; inset: 0; cursor: grab; opacity: 0; transition: opacity .8s var(--ease); }
   .studio__view [data-canvas]:active { cursor: grabbing; }
   .studio.is-ready [data-canvas] { opacity: 1; }
   .studio__labels { position: absolute; inset: 0; pointer-events: none; }
   .studio__label { position: absolute; left: 0; top: 0; padding: 6px 10px 6px 14px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--stone); background: rgb(14 15 17 / .82); border-left: 2px solid var(--sun); white-space: nowrap; opacity: 0; will-change: transform; margin: -14px 0 0 10px; }
-  .studio__hint { position: absolute; left: 20px; bottom: 18px; font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; color: var(--muted-d); pointer-events: none; }
+  .studio__hint { position: absolute; left: 20px; bottom: 18px; font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
   .studio__acts { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
-  .studio__acts button { min-height: 42px; padding: 0 16px; border: 1px solid var(--line-d); border-radius: var(--r); color: var(--stone); font-size: .875rem; background: rgb(14 15 17 / .6); transition: background-color .25s, color .25s; }
-  .studio__acts button[aria-pressed="true"], .studio__acts button:hover { background: var(--stone); color: var(--ink); }
-  .studio__fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 32px; color: var(--muted-d); }
+  .studio__acts button { min-height: 46px; padding: 0 18px; border: 1px solid rgb(18 18 18 / .25); border-radius: var(--r); color: var(--ink); font-size: .875rem; background: rgb(246 245 242 / .85); transition: background-color .25s, color .25s; }
+  .studio__acts button[aria-pressed="true"], .studio__acts button:hover { background: var(--ink); color: var(--stone); border-color: var(--ink); }
+  .studio__fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 32px; color: var(--muted); }
   .studio.is-ready .studio__fallback { display: none; }
+  @media (max-width: 700px) { .studio__view { height: 62svh; min-height: 360px; } }
   .studio__panel { display: grid; gap: 26px; align-content: start; }
   .studio__panel legend, .studio__panel .field > span { font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; color: var(--muted-d); margin-bottom: 10px; font-weight: 500; }
   .sec--dark .choice span { border-color: var(--line-d); }

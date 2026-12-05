@@ -30,12 +30,12 @@ export function mountStudio(root: HTMLElement) {
 
   const scene = new Scene();
   scene.environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.85;
+  scene.environmentIntensity = 0.7;
   const key = new DirectionalLight('#fff1e0', 2.4); key.position.set(-3, 5, 6); key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 }); key.shadow.bias = -0.0005; key.shadow.radius = 6;
   const rim = new DirectionalLight('#cfe0ff', 1.2); rim.position.set(4, 3, -5);
   scene.add(key, rim);
-  const ground = new Mesh(new PlaneGeometry(30, 30), new ShadowMaterial({ opacity: 0.32 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const ground = new Mesh(new PlaneGeometry(30, 30), new ShadowMaterial({ opacity: 0.22 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
   const camera = new PerspectiveCamera(30, 1, 0.1, 100);
   const controls = new OrbitControls(camera, renderer.domElement);

@@ -16,7 +16,7 @@ const shots = process.argv.includes('--shots');
 mkdirSync('qa/out/seg', { recursive: true });
 
 const srv = spawn('npx', ['astro', 'preview', '--port', String(PORT)], { stdio: 'ignore' });
-await new Promise((r) => setTimeout(r, 2500));
+for (let i = 0; i < 60; i++) { try { await fetch(BASE + '/'); break; } catch { await new Promise((r) => setTimeout(r, 500)); } }
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 let fails = 0;
 const fail = (m) => { fails++; console.log('✗', m); };
