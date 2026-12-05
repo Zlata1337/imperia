@@ -1,14 +1,15 @@
 ---
-import { site, nav } from '../data/site';
+import { site, nav, routePath } from '../data/site';
 import { services } from '../data/services';
 const year = new Date().getFullYear();
+const leadHref = ['/privacy-policy', '/404'].includes(routePath(Astro.url.pathname)) ? '/kontakti#lead' : '#lead';
 ---
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__top">
       <div>
         <h2>Окна, фасады и витражи, которые служат десятилетиями.</h2>
-        <p class="mt-m"><a class="btn btn--light" href="#lead">Рассчитать проект <span class="arr" aria-hidden="true">→</span></a></p>
+        <p class="mt-m"><a class="btn btn--light" href={leadHref}>Рассчитать проект <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
       <div><h3>Продукция</h3><ul role="list">{services.map((s) => <li><a href={`/${s.slug}`}>{s.nav}</a></li>)}</ul></div>
       <div><h3>Компания</h3><ul role="list">{nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/privacy-policy">Политика конфиденциальности</a></li></ul></div>

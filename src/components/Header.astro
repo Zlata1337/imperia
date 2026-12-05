@@ -2,6 +2,7 @@
 import { site, nav, routePath } from '../data/site';
 import { services } from '../data/services';
 const path = routePath(Astro.url.pathname);
+const leadHref = ['/privacy-policy', '/404'].includes(path) ? '/kontakti#lead' : '#lead';
 const isCurrent = (href: string) => href !== '/#napravleniya' && (path === href || (href !== '/' && path.startsWith(href + '/')));
 ---
 <header class="hdr" data-header>
@@ -12,7 +13,7 @@ const isCurrent = (href: string) => href !== '/#napravleniya' && (path === href 
     </nav>
     <div class="hdr__act">
       <a class="hdr__phone" href={site.phoneHref}>{site.phone}</a>
-      <a class="btn" href="#lead">Рассчитать проект <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn" href={leadHref}>Рассчитать проект <span class="arr" aria-hidden="true">→</span></a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>Меню <i aria-hidden="true"></i></button>
     </div>
   </div>
@@ -23,7 +24,7 @@ const isCurrent = (href: string) => href !== '/#napravleniya' && (path === href 
     {nav.slice(1).map((n) => <a href={n.href}>{n.label}<small>→</small></a>)}
   </nav>
   <div class="menu__foot">
-    <a class="btn" href="#lead">Рассчитать проект <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn" href={leadHref}>Рассчитать проект <span class="arr" aria-hidden="true">→</span></a>
     <a class="h3 tnum" href={site.phoneHref}>{site.phone}</a>
     <span class="muted small">{site.hours} · {site.hoursNote}</span>
   </div>
