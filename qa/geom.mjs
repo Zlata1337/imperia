@@ -3,15 +3,24 @@
  * node qa/geom.mjs [--pages /,/aluminiy] — после build. Отчёт: qa/out/geom.json + сводка в консоль.
  */
 import { chromium } from 'playwright';
-import { spawn } from 'node:child_process';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { writeFileSync, mkdirSync, readFileSync, existsSync, statSync } from 'node:fs';
+import { join, extname } from 'node:path';
 const PORT = 4333, BASE = `http://localhost:${PORT}`;
 const arg = process.argv.find((a) => a.startsWith('--pages='));
 const pages = arg ? arg.slice(8).split(',') : ['/', '/aluminiy', '/metalloplastik', '/vorota-i-rolleti', '/split-sistemi', '/moskitnie-setki', '/remont-i-regulirovka', '/o-kompanii', '/portfolio', '/kontakti', '/blog', '/blog/kak-vybrat-steklopaket', '/privacy-policy', '/404'];
 const vps = [[1920, 1080], [1536, 730], [1440, 900], [1280, 720], [768, 1024], [390, 844], [360, 740]];
 mkdirSync('qa/out', { recursive: true });
-const srv = spawn('npx', ['astro', 'preview', '--port', String(PORT)], { stdio: 'ignore' });
-for (let i = 0; i < 60; i++) { try { await fetch(BASE + '/'); break; } catch { await new Promise((r) => setTimeout(r, 500)); } }
+// Собственный статический сервер dist/ — не зависит от astro preview
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.ico': 'image/x-icon' };
+const srv = createServer((req, res) => {
+  const u = decodeURIComponent(new URL(req.url, BASE).pathname);
+  const cands = [join('dist', u), join('dist', u, 'index.html'), join('dist', u + '.html')];
+  const f = cands.find((c) => existsSync(c) && statSync(c).isFile());
+  const file = f || join('dist', '404.html');
+  res.writeHead(f ? 200 : 404, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
+  res.end(readFileSync(file));
+}).listen(PORT);
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const issues = [];
 const audit = () => {
@@ -89,4 +98,5 @@ for (const [w, h] of vps) {
 writeFileSync('qa/out/geom.json', JSON.stringify(issues, null, 1));
 const by = {}; for (const i of issues) by[i.t] = (by[i.t] || 0) + 1;
 console.log('Итого проблем:', issues.length, by);
-await browser.close(); srv.kill();
+await browser.close(); srv.close();
+process.exit(issues.length ? 1 : 0);
