@@ -1,6 +1,6 @@
 {
   "name": "imperia-okon",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,8 @@
     "test": "node --test tests/",
     "qa": "node qa/qa.mjs",
     "qa:shots": "node qa/qa.mjs --shots",
-    "poster": "node qa/poster.mjs"
+    "poster": "node qa/poster.mjs",
+    "qa:geom": "node qa/geom.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

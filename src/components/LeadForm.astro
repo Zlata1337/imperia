@@ -6,10 +6,10 @@ const { title = 'Расскажите об объекте — рассчитае
 const objects = ['Квартира', 'Частный дом', 'Коммерческий объект', 'Балкон или терраса'];
 ---
 <section class="sec" id="lead" aria-labelledby="lead-title">
-  <div class="wrap lead">
+  <div class="wrap leadsec">
     <div class="rv">
       <p class="label">Заявка</p>
-      <h2 class="h2 mt-s" id="lead-title" style="max-width:14ch">{title}</h2>
+      <h2 class="h2 mt-s" id="lead-title">{title}</h2>
       <p class="lead muted mt-m" style="max-width:40ch">{text}</p>
       <div class="lead__contacts">
         <a href={site.phoneHref}>{site.phone}</a>

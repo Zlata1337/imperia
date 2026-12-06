@@ -27,7 +27,6 @@ const showcase = [projects[0], projects[1], projects[3]];
       <div class="hero__poster"><Picture src={poster} alt="" widths={[768, 1280, 1920]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" /></div>
       <div class="hero__canvas" data-canvas role="img" aria-label="3D-сцена: светлая комната с панорамным алюминиевым окном; при прокрутке солнце проходит по небу от утра к вечеру"></div>
       <div class="hero__shade" aria-hidden="true"></div>
-      <div class="hero__bar" aria-hidden="true"><span>Краснодар · 45° с. ш.</span><span class="hero__track"><i></i></span><span>Прокрутите — пройдёт день</span></div>
       <p class="hero__second" aria-hidden="true">{years} {plural(years, 'год', 'года', 'лет')} мы впускаем свет в дома Кубани — и не выпускаем тепло.</p>
       <div class="hero__copy">
         <div class="wrap">
@@ -41,6 +40,7 @@ const showcase = [projects[0], projects[1], projects[3]];
             </div>
           </div>
           <div class="hero__hud" aria-hidden="true">
+            <p class="hero__hint"><span class="hero__track"><i></i></span>Прокрутите — пройдёт день</p>
             <div class="hud"><b data-time>07:30</b><span>Время</span></div>
             <div class="hud"><b data-sun>12°</b><span>Высота солнца</span></div>
           </div>
